@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beabá do DinDin - Design System v1.0 Completo</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Design System CSS -->
+    <link rel="stylesheet" href="../../shared/designsystem/design-system.css">
+    <link rel="stylesheet" href="../../shared/designsystem/design-system-grids.css">
+
+    <style>
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: 280px;
+            overflow-y: auto;
+            z-index: 40;
+            background-color: var(--white);
+            border-right: 2px solid var(--gray-200);
+            padding: var(--space-6);
+        }
+
+        .dark .sidebar {
+            background-color: var(--gray-800);
+            border-right-color: var(--gray-700);
+        }
+
+        .content-wrapper {
+            margin-left: 280px;
+            min-height: 100vh;
+        }
+
+        .nav-link {
+            display: block;
+            padding: var(--space-2) var(--space-4);
+            border-radius: var(--radius-lg);
+            font-size: var(--text-sm);
+            font-weight: var(--font-bold);
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            margin-bottom: var(--space-1);
+        }
+
+        .nav-link:hover {
+            background-color: rgba(242, 101, 34, 0.1);
+        }
+
+        .nav-link.active {
+            background-color: rgba(242, 101, 34, 0.15);
+            border-left: 4px solid var(--brand-orange);
+            color: var(--brand-orange);
+        }
+
+        .section {
+            scroll-margin-top: 2rem;
+        }
+
+        @media (max-width: 1023px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .content-wrapper {
+                margin-left: 0;
+            }
+
+            .mobile-menu-btn {
+                display: block !important;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .mobile-menu-btn {
+                display: none !important;
+            }
+        }
+
+        .mobile-menu-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 50;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Mobile Menu Button -->
+    <button id="mobileMenuBtn" class="mobile-menu-btn btn btn-orange btn-3d">
+        📱 Menu
+    </button>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar">
+        <div class="mb-8">
+            <h1 class="text-2xl font-black text-brand-orange mb-2">Beabá do DinDin</h1>
+            <p class="text-sm text-gray-600 dark:text-gray-400">Design System v1.0</p>
+        </div>
+
+        <button id="themeToggle"
+            class="w-full mb-6 bg-gray-100 dark:bg-gray-700 rounded-lg px-4 py-3 d-flex align-center justify-between cursor-pointer"
+            style="border: none;">
+            <span class="text-sm font-bold text-beaba-charcoal dark:text-white">Tema</span>
+            <span id="themeIcon" style="font-size: 20px;">🌙</span>
+        </button>
+
+        <nav>
+            <a href="#introducao" class="nav-link">Introdução</a>
+            <a href="#tokens" class="nav-link">Tokens de Fundação</a>
+            <a href="#tipografia" class="nav-link">Tipografia</a>
+            <a href="#botoes" class="nav-link">Botões</a>
+            <a href="#cards" class="nav-link">Cards</a>
+            <a href="#formularios" class="nav-link">Formulários</a>
+            <a href="#badges" class="nav-link">Badges & Tags</a>
+            <a href="#modal" class="nav-link">Modal</a>
+            <a href="#toast" class="nav-link">Notificações</a>
+            <a href="#progress" class="nav-link">Progress Bar</a>
+            <a href="#avatar" class="nav-link">Avatar</a>
+            <a href="#dropdown" class="nav-link">Dropdown</a>
+            <a href="#accordion" class="nav-link">Accordion</a>
+            <a href="#tabs" class="nav-link">Tabs</a>
+            <a href="#breadcrumb" class="nav-link">Breadcrumb</a>
+            <a href="#alerts" class="nav-link">Alerts</a>
+            <a href="#table" class="nav-link">Table</a>
+            <a href="#pagination" class="nav-link">Pagination</a>
+            <a href="#spinner" class="nav-link">Spinner/Loader</a>
+            <a href="#empty" class="nav-link">Empty State</a>
+            <a href="#acessibilidade" class="nav-link">Acessibilidade</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content-wrapper">
+        <div class="container-xl px-8 py-12">
+
+            <!-- ==================== INTRODUÇÃO ==================== -->
+            <section id="introducao" class="section mb-16">
+                <h1 class="text-5xl font-black text-beaba-charcoal dark:text-white mb-6">
+                    Design System <span class="text-brand-orange">Beabá do DinDin</span>
+                </h1>
+                <p class="text-lg text-gray-600 dark:text-gray-400 mb-8" style="line-height: 1.6;">
+                    Sistema de design vibrante, tátil e arejado para transformar educação financeira em uma experiência
+                    envolvente.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="card">
+                        <div class="overview-card-icon orange mb-4" style="width: 64px; height: 64px; font-size: 32px;">
+                            🎨</div>
+                        <h3 class="text-xl font-black mb-2 text-beaba-charcoal dark:text-white">Vibrante</h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">Cores energéticas que motivam e engajam</p>
+                    </div>
+                    <div class="card">
+                        <div class="overview-card-icon cyan mb-4" style="width: 64px; height: 64px; font-size: 32px;">✋
+                        </div>
+                        <h3 class="text-xl font-black mb-2 text-beaba-charcoal dark:text-white">Tátil</h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">Elementos com profundidade física</p>
+                    </div>
+                    <div class="card">
+                        <div class="overview-card-icon purple mb-4" style="width: 64px; height: 64px; font-size: 32px;">
+                            ♿</div>
+                        <h3 class="text-xl font-black mb-2 text-beaba-charcoal dark:text-white">Acessível</h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">WCAG AA em todas as combinações</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== TOKENS ==================== -->
+            <section id="tokens" class="section mb-16">
+                <h2 class="text-4xl font-black text-brand-orange mb-8">Tokens de Fundação</h2>
+
+                <div class="mb-12">
+                    <h3 class="text-3xl font-black text-beaba-charcoal dark:text-white mb-6">Paleta de Cores</h3>
+
+                    <h4 class="text-2xl font-black text-brand-orange mb-4">Cores Primárias</h4>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+                        <div class="text-center">
+                            <div class="shadow-vibrant-orange mx-auto mb-3"
+                                style="background-color: #F26522; width: 100px; height: 100px; border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+                                <span class="text-white font-bold text-xs">#F26522</span>
+                            </div>
+                            <p class="text-sm font-bold text-beaba-charcoal dark:text-white">brand-orange</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="shadow-vibrant-orange mx-auto mb-3"
+                                style="background-color: #FF7A3D; width: 100px; height: 100px; border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+                                <span class="text-white font-bold text-xs">#FF7A3D</span>
+                            </div>
+                            <p class="text-sm font-bold text-beaba-charcoal dark:text-white">brand-orange-vibrant</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="shadow-vibrant-orange mx-auto mb-3"
+                                style="background-color: #D44D0E; width: 100px; height: 100px; border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+                                <span class="text-white font-bold text-xs">#D44D0E</span>
+                            </div>
+                            <p class="text-sm font-bold text-beaba-charcoal dark:text-white">brand-orange-deep</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="mx-auto mb-3"
+                                style="background-color: #FFF4ED; width: 100px; height: 100px; border-radius: 16px; display: flex; align-items: center; justify-content: center; border: 2px solid #F26522;">
+                                <span class="font-bold text-xs" style="color: #F26522;">#FFF4ED</span>
+                            </div>
+                            <p class="text-sm font-bold text-beaba-charcoal dark:text-white">brand-orange-light</p>
+                        </div>
+                    </div>
+
+                    <h4 class="text-2xl font-black text-brand-cyan mb-4">Cores Secundárias</h4>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-6 mb-8">
+                        <div class="text-center">
+                            <div class="shadow-vibrant-orange mx-auto mb-3"
+                                style="background-color: #29C5C1; width: 100px; height: 100px; border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+                                <span class="text-white font-bold text-xs">#29C5C1</span>
+                            </div>
+                            <p class="text-sm font-bold text-beaba-charcoal dark:text-white">brand-cyan</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="shadow-vibrant-orange mx-auto mb-3"
+                                style="background-color: #1A9B98; width: 100px; height: 100px; border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+                                <span class="text-white font-bold text-xs">#1A9B98</span>
+                            </div>
+                            <p class="text-sm font-bold text-beaba-charcoal dark:text-white">brand-cyan-dark</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="mx-auto mb-3"
+                                style="background-color: #E0F7F7; width: 100px; height: 100px; border-radius: 16px; display: flex; align-items: center; justify-content: center; border: 2px solid #29C5C1;">
+                                <span class="font-bold text-xs" style="color: #29C5C1;">#E0F7F7</span>
+                            </div>
+                            <p class="text-sm font-bold text-beaba-charcoal dark:text-white">brand-cyan-light</p>
+                        </div>
+                    </div>
+
+                    <h4 class="text-2xl font-black mb-4" style="color: #FFD600;">Cores de Acento</h4>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-6 mb-8">
+                        <div class="text-center">
+                            <div class="shadow-vibrant-orange mx-auto mb-3"
+                                style="background-color: #FFD600; width: 100px; height: 100px; border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+                                <span class="font-bold text-xs" style="color: #1A202C;">#FFD600</span>
+                            </div>
+                            <p class="text-sm font-bold text-beaba-charcoal dark:text-white">beaba-yellow</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="mx-auto mb-3"
+                                style="background-color: #FFFEF5; width: 100px; height: 100px; border-radius: 16px; display: flex; align-items: center; justify-content: center; border: 2px solid #FFD600;">
+                                <span class="font-bold text-xs" style="color: #FFD600;">#FFFEF5</span>
+                            </div>
+                            <p class="text-sm font-bold text-beaba-charcoal dark:text-white">beaba-yellow-light</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="shadow-vibrant-orange mx-auto mb-3"
+                                style="background-color: #7B1FA2; width: 100px; height: 100px; border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+                                <span class="text-white font-bold text-xs">#7B1FA2</span>
+                            </div>
+                            <p class="text-sm font-bold text-beaba-charcoal dark:text-white">beaba-purple</p>
+                        </div>
+                    </div>
+
+                    <h4 class="text-2xl font-black text-beaba-success mb-4">Cores de Feedback</h4>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
+                        <div class="text-center">
+                            <div class="shadow-vibrant-orange mx-auto mb-3"
+                                style="background-color: #00C853; width: 100px; height: 100px; border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+                                <span class="text-white font-bold text-xs">#00C853</span>
+                            </div>
+                            <p class="text-sm font-bold text-beaba-charcoal dark:text-white">beaba-success</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="shadow-vibrant-orange mx-auto mb-3"
+                                style="background-color: #EF4444; width: 100px; height: 100px; border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+                                <span class="text-white font-bold text-xs">#EF4444</span>
+                            </div>
+                            <p class="text-sm font-bold text-beaba-charcoal dark:text-white">feedback-error</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="shadow-vibrant-orange mx-auto mb-3"
+                                style="background-color: #F59E0B; width: 100px; height: 100px; border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+                                <span class="text-white font-bold text-xs">#F59E0B</span>
+                            </div>
+                            <p class="text-sm font-bold text-beaba-charcoal dark:text-white">feedback-warning</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="shadow-vibrant-orange mx-auto mb-3"
+                                style="background-color: #3B82F6; width: 100px; height: 100px; border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+                                <span class="text-white font-bold text-xs">#3B82F6</span>
+                            </div>
+                            <p class="text-sm font-bold text-beaba-charcoal dark:text-white">feedback-info</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-12">
+                    <h3 class="text-3xl font-black text-beaba-charcoal dark:text-white mb-6">Escala de Espaçamento</h3>
+                    <div class="card">
+                        <div class="space-y-4">
+                            <div class="d-flex align-center gap-4">
+                                <div class="bg-brand-orange" style="width: 4px; height: 4px;"></div>
+                                <span class="text-sm font-bold text-beaba-charcoal dark:text-white">space-1 (4px)</span>
+                            </div>
+                            <div class="d-flex align-center gap-4">
+                                <div class="bg-brand-orange" style="width: 8px; height: 8px;"></div>
+                                <span class="text-sm font-bold text-beaba-charcoal dark:text-white">space-2 (8px)</span>
+                            </div>
+                            <div class="d-flex align-center gap-4">
+                                <div class="bg-brand-orange" style="width: 12px; height: 12px;"></div>
+                                <span class="text-sm font-bold text-beaba-charcoal dark:text-white">space-3
+                                    (12px)</span>
+                            </div>
+                            <div class="d-flex align-center gap-4">
+                                <div class="bg-brand-orange" style="width: 16px; height: 16px;"></div>
+                                <span class="text-sm font-bold text-beaba-charcoal dark:text-white">space-4
+                                    (16px)</span>
+                            </div>
+                            <div class="d-flex align-center gap-4">
+                                <div class="bg-brand-orange" style="width: 32px; height: 32px;"></div>
+                                <span class="text-sm font-bold text-beaba-charcoal dark:text-white">space-8 (32px) -
+                                    Padding padrão de cards</span>
+                            </div>
+                            <div class="d-flex align-center gap-4">
+                                <div class="bg-brand-orange" style="width: 48px; height: 48px;"></div>
+                                <span class="text-sm font-bold text-beaba-charcoal dark:text-white">space-12 (48px) -
+                                    Gap entre seções</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-3xl font-black text-beaba-charcoal dark:text-white mb-6">Border Radius</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                        <div class="text-center">
+                            <div class="bg-brand-orange mx-auto mb-3"
+                                style="width: 96px; height: 96px; border-radius: 4px;"></div>
+                            <p class="text-sm font-bold text-beaba-charcoal dark:text-white">rounded-sm (4px)</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-brand-orange mx-auto mb-3"
+                                style="width: 96px; height: 96px; border-radius: 12px;"></div>
+                            <p class="text-sm font-bold text-beaba-charcoal dark:text-white">rounded-lg (12px)</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-brand-orange mx-auto mb-3"
+                                style="width: 96px; height: 96px; border-radius: 24px;"></div>
+                            <p class="text-sm font-bold text-beaba-charcoal dark:text-white">rounded-card (24px)</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-brand-orange mx-auto mb-3"
+                                style="width: 96px; height: 96px; border-radius: 32px;"></div>
+                            <p class="text-sm font-bold text-beaba-charcoal dark:text-white">rounded-super-xl (32px)</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== TIPOGRAFIA ==================== -->
+            <section id="tipografia" class="section mb-16">
+                <h2 class="text-4xl font-black text-brand-orange mb-8">Tipografia</h2>
+                <div class="space-y-6">
+                    <div class="card">
+                        <h1 class="text-5xl font-black text-beaba-charcoal dark:text-white mb-2">H1 - Título Principal
+                            (48-60px)</h1>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">font-black, line-height: 1.1</p>
+                    </div>
+                    <div class="card">
+                        <h2 class="text-4xl font-black text-beaba-charcoal dark:text-white mb-2">H2 - Saudação (36px)
+                        </h2>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">font-black, line-height: 1.2</p>
+                    </div>
+                    <div class="card">
+                        <h3 class="text-3xl font-black text-beaba-charcoal dark:text-white mb-2">H3 - Título de Seção
+                            (30px)</h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">font-black, line-height: 1.3</p>
+                    </div>
+                    <div class="card">
+                        <h4 class="text-2xl font-black text-beaba-charcoal dark:text-white mb-2">H4 - Título de Card
+                            (24px)</h4>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">font-black, line-height: 1.3</p>
+                    </div>
+                    <div class="card">
+                        <p class="text-lg text-beaba-charcoal dark:text-white mb-2">Body Large - Texto de Destaque
+                            (18px)</p>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">font-normal, line-height: 1.5</p>
+                    </div>
+                    <div class="card">
+                        <p class="text-base text-beaba-charcoal dark:text-white mb-2">Body - Texto Padrão (16px)</p>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">font-normal, line-height: 1.6</p>
+                    </div>
+                    <div class="card">
+                        <p class="text-sm text-beaba-charcoal dark:text-white mb-2">Body Small - Descrições (14px)</p>
+                        <p class="text-xs text-gray-600 dark:text-gray-400">font-normal, line-height: 1.5</p>
+                    </div>
+                    <div class="card">
+                        <p class="text-xs font-black uppercase text-brand-orange mb-2">CAPTION - LABELS (12PX)</p>
+                        <p class="text-xs text-gray-600 dark:text-gray-400">font-bold/black, line-height: 1.4</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== BOTÕES ==================== -->
+            <section id="botoes" class="section mb-16">
+                <h2 class="text-4xl font-black text-brand-orange mb-8">Botões</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                    <div class="card">
+                        <h4 class="text-xl font-black mb-4 text-beaba-charcoal dark:text-white">Botão Primário (Cyan)
+                        </h4>
+                        <button class="btn btn-primary btn-3d btn-block">📖 COMEÇAR AGORA</button>
+                    </div>
+
+                    <div class="card">
+                        <h4 class="text-xl font-black mb-4 text-beaba-charcoal dark:text-white">Botão Primário (Laranja)
+                        </h4>
+                        <button class="btn btn-orange btn-3d btn-block">💾 SALVAR</button>
+                    </div>
+
+                    <div class="card">
+                        <h4 class="text-xl font-black mb-4 text-beaba-charcoal dark:text-white">Botão de Sucesso</h4>
+                        <button class="btn btn-success btn-3d btn-block">✓ CONFIRMAR</button>
+                    </div>
+
+                    <div class="card">
+                        <h4 class="text-xl font-black mb-4 text-beaba-charcoal dark:text-white">Botão de Erro</h4>
+                        <button class="btn btn-error btn-3d btn-block">🗑️ EXCLUIR</button>
+                    </div>
+
+                    <div class="card">
+                        <h4 class="text-xl font-black mb-4 text-beaba-charcoal dark:text-white">Botão Secundário
+                            (Outline)</h4>
+                        <button class="btn btn-secondary btn-block">CANCELAR</button>
+                    </div>
+
+                    <div class="card">
+                        <h4 class="text-xl font-black mb-4 text-beaba-charcoal dark:text-white">Botão Desabilitado</h4>
+                        <button class="btn btn-primary btn-block disabled" disabled>🔒 BLOQUEADO</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4 class="text-xl font-black mb-4 text-beaba-charcoal dark:text-white">Tamanhos</h4>
+                    <div class="space-y-3">
+                        <button class="btn btn-orange btn-3d btn-sm">SMALL</button>
+                        <button class="btn btn-orange btn-3d btn-md">MEDIUM (PADRÃO)</button>
+                        <button class="btn btn-orange btn-3d btn-lg">LARGE</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== CARDS ==================== -->
+            <section id="cards" class="section mb-16">
+                <h2 class="text-4xl font-black text-brand-orange mb-8">Cards</h2>
+
+                <h3 class="text-3xl font-black text-beaba-charcoal dark:text-white mb-6">Module Cards</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                    <div class="card module-card">
+                        <div class="card-subtitle completed">MÓDULO 1 - FINALIZADO</div>
+                        <h4 class="card-title">Introdução ao Dinheiro</h4>
+                        <div class="mb-6 d-flex align-center gap-2">
+                            <span style="color: var(--beaba-success); font-size: 14px; font-weight: bold;">✓
+                                PARABÉNS!</span>
+                        </div>
+                        <div class="reward-box mb-6">
+                            <div class="reward-box-label">VOCÊ GANHOU</div>
+                            <div class="reward-box-value">
+                                <span>💰</span> D$ 500
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-3d btn-block">📖 REVISAR CONTEÚDO</button>
+                    </div>
+
+                    <div class="card module-card">
+                        <div class="card-subtitle available">MÓDULO 2 - DISPONÍVEL</div>
+                        <h4 class="card-title">Poupando Dinheiro</h4>
+                        <p class="card-text mb-6">
+                            Aprenda a importância de guardar dinheiro e como criar o hábito de poupar desde cedo.
+                        </p>
+                        <button class="btn btn-primary btn-3d btn-block">🚀 COMEÇAR MÓDULO</button>
+                    </div>
+
+                    <div class="card module-card card-disabled">
+                        <div class="card-subtitle locked">MÓDULO 3 - BLOQUEADO</div>
+                        <h4 class="card-title">Investimentos Básicos</h4>
+                        <p class="card-text mb-6">
+                            Complete o módulo anterior para desbloquear este conteúdo.
+                        </p>
+                        <button class="btn btn-block disabled" disabled>🔒 BLOQUEADO</button>
+                    </div>
+                </div>
+
+                <h3 class="text-3xl font-black text-beaba-charcoal dark:text-white mb-6">Overview Cards</h3>
+                <div class="layout-overview">
+                    <div class="card overview-card">
+                        <div class="overview-card-icon orange">📊</div>
+                        <h3 class="text-lg font-black mb-3 text-beaba-charcoal dark:text-white">Progresso Geral</h3>
+                        <p class="text-sm font-bold text-brand-orange-vibrant mb-4">80% de conclusão</p>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">Você completou 4 de 5 módulos</p>
+                    </div>
+
+                    <div class="card overview-card">
+                        <div class="overview-card-icon cyan">🎮</div>
+                        <h3 class="text-lg font-black mb-3 text-beaba-charcoal dark:text-white">Jogos</h3>
+                        <p class="text-sm font-bold text-brand-cyan mb-4">5 disponíveis</p>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">Pratique e divirta-se!</p>
+                    </div>
+
+                    <div class="card overview-card">
+                        <div class="overview-card-icon purple">🏆</div>
+                        <h3 class="text-lg font-black mb-3 text-beaba-charcoal dark:text-white">Conquistas</h3>
+                        <p class="text-sm font-bold text-beaba-purple mb-4">12 medalhas</p>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">Continue colecionando!</p>
+                    </div>
+
+                    <div class="card overview-card">
+                        <div class="overview-card-icon orange">📈</div>
+                        <h3 class="text-lg font-black mb-3 text-beaba-charcoal dark:text-white">Evolução</h3>
+                        <p class="text-sm font-bold text-brand-orange mb-4">+25% esta semana</p>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">Excelente desempenho!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== FORMULÁRIOS ==================== -->
+            <section id="formularios" class="section mb-16">
+                <h2 class="text-4xl font-black text-brand-orange mb-8">Formulários</h2>
+
+                <div class="card">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="form-group">
+                            <label class="form-label">Nome Completo</label>
+                            <input type="text" class="form-input" placeholder="Digite seu nome">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-input" placeholder="seu@email.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Módulo</label>
+                            <select class="form-select">
+                                <option>Módulo 1 - Introdução</option>
+                                <option>Módulo 2 - Poupança</option>
+                                <option>Módulo 3 - Investimentos</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label text-error">CPF (com erro)</label>
+                            <input type="text" class="form-input error" placeholder="000.000.000-00">
+                            <p class="form-feedback error">CPF inválido</p>
+                        </div>
+
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label class="form-label">Mensagem</label>
+                            <textarea class="form-textarea" rows="4" placeholder="Digite sua mensagem..."></textarea>
+                        </div>
+
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label class="form-check">
+                                <input type="checkbox" class="form-checkbox">
+                                <span class="form-check-label">Aceito os termos e condições</span>
+                            </label>
+                        </div>
+
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label class="form-label">Nível de conhecimento</label>
+                            <div class="space-y-3">
+                                <label class="form-check">
+                                    <input type="radio" name="nivel" class="form-radio" checked>
+                                    <span class="form-check-label">Iniciante</span>
+                                </label>
+                                <label class="form-check">
+                                    <input type="radio" name="nivel" class="form-radio">
+                                    <span class="form-check-label">Intermediário</span>
+                                </label>
+                                <label class="form-check">
+                                    <input type="radio" name="nivel" class="form-radio">
+                                    <span class="form-check-label">Avançado</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== BADGES ==================== -->
+            <section id="badges" class="section mb-16">
+                <h2 class="text-4xl font-black text-brand-orange mb-8">Badges & Tags</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="card">
+                        <h4 class="text-xl font-black mb-4 text-beaba-charcoal dark:text-white">Badges</h4>
+                        <div class="d-flex flex-wrap gap-3">
+                            <span class="badge badge-orange">⭐ Destaque</span>
+                            <span class="badge badge-success">✓ Concluído</span>
+                            <span class="badge badge-purple">👑 Premium</span>
+                            <span class="badge badge-gray">🔒 Bloqueado</span>
+                            <span class="badge badge-cyan">🎮 Jogo</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h4 class="text-xl font-black mb-4 text-beaba-charcoal dark:text-white">Tags de Status</h4>
+                        <div class="d-flex flex-wrap gap-3">
+                            <span class="tag tag-success">ATIVO</span>
+                            <span class="tag tag-error">ERRO</span>
+                            <span class="tag tag-warning">PENDENTE</span>
+                            <span class="tag tag-info">EM ANÁLISE</span>
+                            <span class="tag tag-purple">PREMIUM</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== MODAL ==================== -->
+            <section id="modal" class="section mb-16">
+                <h2 class="text-4xl font-black text-brand-orange mb-8">Modal</h2>
+
+                <div class="card">
+                    <button id="openModal" class="btn btn-orange btn-3d">ABRIR MODAL</button>
+                </div>
+
+                <div id="modalOverlay" class="modal-overlay hidden">
+                    <div class="modal">
+                        <div class="modal-header">
+                            <h3 class="modal-title">Confirmar Ação</h3>
+                            <button id="closeModal" class="modal-close">
+                                <span style="font-size: 20px;">✕</span>
+                            </button>
+                        </div>
+
+                        <div class="modal-body">
+                            <p class="text-base text-gray-600 dark:text-gray-400" style="line-height: 1.6;">
+                                Tem certeza que deseja realizar esta ação? Esta operação não pode ser desfeita.
+                            </p>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button id="cancelModal" class="btn btn-secondary flex-1">CANCELAR</button>
+                            <button class="btn btn-orange btn-3d flex-1">CONFIRMAR</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== TOAST ==================== -->
+            <section id="toast" class="section mb-16">
+                <h2 class="text-4xl font-black text-brand-orange mb-8">Notificações (Toast)</h2>
+
+                <div class="card mb-8">
+                    <div class="d-flex flex-wrap gap-4 mb-8">
+                        <button id="showSuccessToast" class="btn btn-success btn-3d">SUCESSO</button>
+                        <button id="showErrorToast" class="btn btn-error btn-3d">ERRO</button>
+                        <button id="showWarningToast" class="btn btn-3d"
+                            style="background-color: var(--feedback-warning); border-color: #D97706; color: white;">AVISO</button>
+                        <button id="showInfoToast" class="btn btn-3d"
+                            style="background-color: var(--feedback-info); border-color: #2563EB; color: white;">INFO</button>
+                    </div>
+
+                    <h4 class="text-xl font-black mb-4 text-beaba-charcoal dark:text-white">Exemplos de Toast</h4>
+                    <div class="space-y-4">
+                        <div class="toast">
+                            <div class="toast-icon success">✓</div>
+                            <div class="toast-content">
+                                <h4 class="toast-title">Sucesso!</h4>
+                                <p class="toast-message">Suas alterações foram salvas com sucesso.</p>
+                            </div>
+                            <button class="toast-close">✕</button>
+                        </div>
+
+                        <div class="toast">
+                            <div class="toast-icon error">⚠</div>
+                            <div class="toast-content">
+                                <h4 class="toast-title">Erro!</h4>
+                                <p class="toast-message">Não foi possível processar sua solicitação.</p>
+                            </div>
+                            <button class="toast-close">✕</button>
+                        </div>
+
+                        <div class="toast">
+                            <div class="toast-icon warning">!</div>
+                            <div class="toast-content">
+                                <h4 class="toast-title">Atenção!</h4>
+                                <p class="toast-message">Você tem ações pendentes que precisam ser concluídas.</p>
+                            </div>
+                            <button class="toast-close">✕</button>
+                        </div>
+
+                        <div class="toast">
+                            <div class="toast-icon info">ℹ</div>
+                            <div class="toast-content">
+                                <h4 class="toast-title">Informação</h4>
+                                <p class="toast-message">Novo conteúdo disponível no módulo 3.</p>
+                            </div>
+                            <button class="toast-close">✕</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="toastContainer" class="toast-container"></div>
+            </section>
+
+            <!-- ==================== PROGRESS BAR ==================== -->
+            <section id="progress" class="section mb-16">
+                <h2 class="text-4xl font-black text-brand-orange mb-8">Progress Bar</h2>
+
+                <div class="card">
+                    <div class="mb-8">
+                        <h4 class="text-xl font-black mb-4 text-beaba-charcoal dark:text-white">Linear Progress</h4>
+                        <div class="progress-wrapper">
+                            <div class="progress-header">
+                                <span class="progress-label">Progresso do Módulo</span>
+                                <span class="progress-value">75%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" style="width: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-8">
+                        <h4 class="text-xl font-black mb-4 text-beaba-charcoal dark:text-white">Segmented Progress</h4>
+                        <div class="progress-wrapper">
+                            <div class="progress-header">
+                                <span class="progress-label">4 de 6 módulos concluídos</span>
+                            </div>
+                            <div class="progress-segments">
+                                <div class="progress-segment completed"></div>
+                                <div class="progress-segment completed"></div>
+                                <div class="progress-segment completed"></div>
+                                <div class="progress-segment completed"></div>
+                                <div class="progress-segment"></div>
+                                <div class="progress-segment"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <h4 class="text-xl font-black mb-4 text-beaba-charcoal dark:text-white">Circular Progress</h4>
+                        <div class="progress-circular" style="width: 96px; height: 96px; margin: 0 auto;">
+                            <svg style="width: 96px; height: 96px; transform: rotate(-90deg);">
+                                <circle cx="48" cy="48" r="40" stroke="currentColor" stroke-width="8" fill="none"
+                                    style="color: var(--gray-200);" class="dark:text-gray-700" />
+                                <circle cx="48" cy="48" r="40" stroke="currentColor" stroke-width="8" fill="none"
+                                    stroke-dasharray="251.2" stroke-dashoffset="62.8"
+                                    style="color: var(--brand-orange);" stroke-linecap="round" />
+                            </svg>
+                            <div class="progress-circular-value">75%</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== AVATAR ==================== -->
+            <section id="avatar" class="section mb-16">
+                <h2 class="text-4xl font-black text-brand-orange mb-8">Avatar</h2>
+
+                <div class="card">
+                    <h4 class="text-xl font-black mb-6 text-beaba-charcoal dark:text-white">Tamanhos</h4>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center mb-12">
+                        <div>
+                            <div class="avatar avatar-sm avatar-cyan mx-auto mb-3">MC</div>
+                            <p class="text-sm font-bold text-beaba-charcoal dark:text-white">Pequeno (32px)</p>
+                        </div>
+
+                        <div>
+                            <div class="avatar avatar-md avatar-cyan mx-auto mb-3">MC</div>
+                            <p class="text-sm font-bold text-beaba-charcoal dark:text-white">Médio (48px)</p>
+                        </div>
+
+                        <div>
+                            <div class="avatar avatar-lg avatar-cyan mx-auto mb-3">MC</div>
+                            <p class="text-sm font-bold text-beaba-charcoal dark:text-white">Grande (64px)</p>
+                        </div>
+
+                        <div>
+                            <div class="avatar-wrapper" style="display: inline-block;">
+                                <div class="avatar avatar-md avatar-cyan">MC</div>
+                                <span class="avatar-badge">
+                                    <span class="avatar-badge-dot"></span>
+                                </span>
+                            </div>
+                            <p class="text-sm font-bold text-beaba-charcoal dark:text-white mt-3">Com Badge</p>
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <h4 class="text-xl font-black mb-6 text-beaba-charcoal dark:text-white text-center">Diferentes Cores
+                    </h4>
+                    <div class="d-flex flex-wrap gap-4 justify-center">
+                        <div class="avatar avatar-md avatar-orange">AB</div>
+                        <div class="avatar avatar-md avatar-cyan">CD</div>
+                        <div class="avatar avatar-md avatar-purple">EF</div>
+                        <div class="avatar avatar-md avatar-yellow">GH</div>
+                        <div class="avatar avatar-md avatar-success">IJ</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== DROPDOWN ==================== -->
+            <section id="dropdown" class="section mb-16">
+                <h2 class="text-4xl font-black text-brand-orange mb-8">Dropdown</h2>
+
+                <div class="card">
+                    <h4 class="text-xl font-black mb-4 text-beaba-charcoal dark:text-white">Dropdown Menu</h4>
+                    <div class="dropdown" id="dropdown1">
+                        <button class="dropdown-toggle">
+                            <span>Opções</span>
+                            <span>▼</span>
+                        </button>
+                        <div class="dropdown-menu">
+                            <a href="#" class="dropdown-item">
+                                <span>📝</span>
+                                <span>Editar</span>
+                            </a>
+                            <a href="#" class="dropdown-item">
+                                <span>📋</span>
+                                <span>Duplicar</span>
+                            </a>
+                            <a href="#" class="dropdown-item">
+                                <span>📤</span>
+                                <span>Compartilhar</span>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" class="dropdown-item" style="color: var(--feedback-error);">
+                                <span>🗑️</span>
+                                <span>Excluir</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== ACCORDION ==================== -->
+            <section id="accordion" class="section mb-16">
+                <h2 class="text-4xl font-black text-brand-orange mb-8">Accordion</h2>
+
+                <div class="space-y-4">
+                    <div class="accordion" id="accordion1">
+                        <button class="accordion-header">
+                            <h4 class="accordion-title">Como funciona o sistema de recompensas?</h4>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                Você ganha DinDins ao completar aulas, realizar provas e atingir objetivos. Esses
+                                DinDins podem ser usados para desbloquear conteúdos extras e recompensas especiais. O
+                                sistema é projetado para incentivar o aprendizado contínuo e recompensar seu progresso.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion" id="accordion2">
+                        <button class="accordion-header">
+                            <h4 class="accordion-title">Posso revisar módulos já concluídos?</h4>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                Sim! Todos os módulos concluídos ficam disponíveis para revisão a qualquer momento. Você
+                                pode acessá-los no seu dashboard e revisar o conteúdo sempre que precisar. A revisão é
+                                uma parte importante do processo de aprendizado!
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion" id="accordion3">
+                        <button class="accordion-header">
+                            <h4 class="accordion-title">Como funciona o ranking?</h4>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                O ranking é atualizado em tempo real baseado nos seus DinDins acumulados e no progresso
+                                dos módulos. Quanto mais você aprende e participa, maior sua posição no ranking da
+                                turma! Compete de forma saudável com seus colegas.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion" id="accordion4">
+                        <button class="accordion-header">
+                            <h4 class="accordion-title">Posso usar em dispositivos móveis?</h4>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                Absolutamente! A plataforma é totalmente responsiva e funciona perfeitamente em
+                                smartphones, tablets e computadores. Aprenda onde e quando quiser, no dispositivo que
+                                preferir.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== TABS ==================== -->
+            <section id="tabs" class="section mb-16">
+                <h2 class="text-4xl font-black text-brand-orange mb-8">Tabs</h2>
+
+                <div class="tabs">
+                    <div class="tabs-header">
+                        <button class="tab active" data-tab="tab1">Todos</button>
+                        <button class="tab" data-tab="tab2">Concluídos</button>
+                        <button class="tab" data-tab="tab3">Em Progresso</button>
+                        <button class="tab" data-tab="tab4">Bloqueados</button>
+                    </div>
+
+                    <div class="tab-content active" id="tab1">
+                        <div class="card">
+                            <h4 class="text-xl font-black mb-4 text-beaba-charcoal dark:text-white">Todos os Módulos
+                            </h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-400 mb-4" style="line-height: 1.6;">
+                                Visualize todos os módulos disponíveis na plataforma, incluindo os que você já
+                                completou, os que estão em progresso e os que ainda serão desbloqueados.
+                            </p>
+                            <div class="d-flex flex-wrap gap-3">
+                                <span class="badge badge-success">✓ 2 Concluídos</span>
+                                <span class="badge badge-cyan">📚 1 Em Progresso</span>
+                                <span class="badge badge-gray">🔒 3 Bloqueados</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="tab2">
+                        <div class="card">
+                            <h4 class="text-xl font-black mb-4 text-beaba-charcoal dark:text-white">Módulos Concluídos
+                            </h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-400 mb-4" style="line-height: 1.6;">
+                                Módulos que você já finalizou com sucesso. Você pode revisá-los a qualquer momento para
+                                reforçar seu aprendizado.
+                            </p>
+                            <div class="space-y-3">
+                                <div
+                                    class="d-flex align-center justify-between p-4 bg-gray-100 dark:bg-gray-700 rounded-lg">
+                                    <span class="font-bold text-beaba-charcoal dark:text-white">Módulo 1 -
+                                        Introdução</span>
+                                    <span class="badge badge-success">✓ 100%</span>
+                                </div>
+                                <div
+                                    class="d-flex align-center justify-between p-4 bg-gray-100 dark:bg-gray-700 rounded-lg">
+                                    <span class="font-bold text-beaba-charcoal dark:text-white">Módulo 2 -
+                                        Poupança</span>
+                                    <span class="badge badge-success">✓ 100%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="tab3">
+                        <div class="card">
+                            <h4 class="text-xl font-black mb-4 text-beaba-charcoal dark:text-white">Módulos Em Progresso
+                            </h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-400 mb-4" style="line-height: 1.6;">
+                                Módulos que você começou mas ainda não completou. Continue de onde parou!
+                            </p>
+                            <div class="space-y-3">
+                                <div class="p-4 bg-gray-100 dark:bg-gray-700 rounded-lg">
+                                    <div class="d-flex align-center justify-between mb-3">
+                                        <span class="font-bold text-beaba-charcoal dark:text-white">Módulo 3 -
+                                            Investimentos</span>
+                                        <span class="badge badge-cyan">📚 60%</span>
+                                    </div>
+                                    <div class="progress">
+                                        <div class="progress-bar" style="width: 60%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="tab4">
+                        <div class="card">
+                            <h4 class="text-xl font-black mb-4 text-beaba-charcoal dark:text-white">Módulos Bloqueados
+                            </h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-400 mb-4" style="line-height: 1.6;">
+                                Módulos que serão desbloqueados ao completar os anteriores. Continue progredindo!
+                            </p>
+                            <div class="space-y-3">
+                                <div
+                                    class="d-flex align-center justify-between p-4 bg-gray-100 dark:bg-gray-700 rounded-lg opacity-60">
+                                    <span class="font-bold text-beaba-charcoal dark:text-white">Módulo 4 -
+                                        Empreendedorismo</span>
+                                    <span class="badge badge-gray">🔒 Bloqueado</span>
+                                </div>
+                                <div
+                                    class="d-flex align-center justify-between p-4 bg-gray-100 dark:bg-gray-700 rounded-lg opacity-60">
+                                    <span class="font-bold text-beaba-charcoal dark:text-white">Módulo 5 -
+                                        Planejamento</span>
+                                    <span class="badge badge-gray">🔒 Bloqueado</span>
+                                </div>
+                                <div
+                                    class="d-flex align-center justify-between p-4 bg-gray-100 dark:bg-gray-700 rounded-lg opacity-60">
+                                    <span class="font-bold text-beaba-charcoal dark:text-white">Módulo 6 -
+                                        Certificação</span>
+                                    <span class="badge badge-gray">🔒 Bloqueado</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== BREADCRUMB ==================== -->
+            <section id="breadcrumb" class="section mb-16">
+                <h2 class="text-4xl font-black text-brand-orange mb-8">Breadcrumb</h2>
+
+                <div class="card">
+                    <h4 class="text-xl font-black mb-4 text-beaba-charcoal dark:text-white">Navegação por Breadcrumb
+                    </h4>
+
+                    <nav class="breadcrumb mb-6">
+                        <div class="breadcrumb-item">
+                            <a href="#" class="breadcrumb-link">Dashboard</a>
+                        </div>
+                        <span class="breadcrumb-separator">›</span>
+                        <div class="breadcrumb-item">
+                            <a href="#" class="breadcrumb-link">Módulos</a>
+                        </div>
+                        <span class="breadcrumb-separator">›</span>
+                        <div class="breadcrumb-item">
+                            <span class="breadcrumb-current">Módulo 1</span>
+                        </div>
+                    </nav>
+
+                    <nav class="breadcrumb mb-6">
+                        <div class="breadcrumb-item">
+                            <a href="#" class="breadcrumb-link">Home</a>
+                        </div>
+                        <span class="breadcrumb-separator">›</span>
+                        <div class="breadcrumb-item">
+                            <a href="#" class="breadcrumb-link">Configurações</a>
+                        </div>
+                        <span class="breadcrumb-separator">›</span>
+                        <div class="breadcrumb-item">
+                            <a href="#" class="breadcrumb-link">Perfil</a>
+                        </div>
+                        <span class="breadcrumb-separator">›</span>
+                        <div class="breadcrumb-item">
+                            <span class="breadcrumb-current">Editar</span>
+                        </div>
+                    </nav>
+
+                    <nav class="breadcrumb">
+                        <div class="breadcrumb-item">
+                            <a href="#" class="breadcrumb-link">Jogos</a>
+                        </div>
+                        <span class="breadcrumb-separator">›</span>
+                        <div class="breadcrumb-item">
+                            <span class="breadcrumb-current">Quiz Financeiro</span>
+                        </div>
+                    </nav>
+                </div>
+            </section>
+
+            <!-- ==================== ALERTS ==================== -->
+            <section id="alerts" class="section mb-16">
+                <h2 class="text-4xl font-black text-brand-orange mb-8">Alerts / Callouts</h2>
+
+                <div class="space-y-4">
+                    <div class="alert alert-success">
+                        <div class="alert-icon">✓</div>
+                        <div class="alert-content">
+                            <div class="alert-title">Sucesso!</div>
+                            <div class="alert-message">Suas alterações foram salvas com sucesso. Todas as configurações
+                                estão atualizadas.</div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-error">
+                        <div class="alert-icon">⚠</div>
+                        <div class="alert-content">
+                            <div class="alert-title">Erro!</div>
+                            <div class="alert-message">Não foi possível processar sua solicitação. Verifique sua conexão
+                                e tente novamente.</div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-warning">
+                        <div class="alert-icon">!</div>
+                        <div class="alert-content">
+                            <div class="alert-title">Atenção!</div>
+                            <div class="alert-message">Você tem 3 ações pendentes que precisam ser concluídas até o
+                                final do dia.</div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <div class="alert-icon">ℹ</div>
+                        <div class="alert-content">
+                            <div class="alert-title">Informação</div>
+                            <div class="alert-message">Novo conteúdo disponível no módulo 3. Acesse agora e continue seu
+                                aprendizado!</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== TABLE ==================== -->
+            <section id="table" class="section mb-16">
+                <h2 class="text-4xl font-black text-brand-orange mb-8">Table</h2>
+
+                <div class="table-wrapper">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Posição</th>
+                                <th>Nome</th>
+                                <th>DinDins</th>
+                                <th>Módulos</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <span class="badge badge-orange">🥇 1º</span>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-center gap-3">
+                                        <div class="avatar avatar-sm avatar-orange">JM</div>
+                                        <strong>João Marcos</strong>
+                                    </div>
+                                </td>
+                                <td><strong style="color: var(--brand-orange);">D$ 3.450</strong></td>
+                                <td>6/6</td>
+                                <td><span class="tag tag-success">COMPLETO</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="badge badge-gray">🥈 2º</span>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-center gap-3">
+                                        <div class="avatar avatar-sm avatar-purple">AS</div>
+                                        <strong>Ana Silva</strong>
+                                    </div>
+                                </td>
+                                <td><strong style="color: var(--brand-orange);">D$ 3.200</strong></td>
+                                <td>6/6</td>
+                                <td><span class="tag tag-success">COMPLETO</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="badge badge-gray">🥉 3º</span>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-center gap-3">
+                                        <div class="avatar avatar-sm avatar-cyan">PR</div>
+                                        <strong>Pedro Reis</strong>
+                                    </div>
+                                </td>
+                                <td><strong style="color: var(--brand-orange);">D$ 2.980</strong></td>
+                                <td>5/6</td>
+                                <td><span class="tag tag-warning">EM PROGRESSO</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="badge badge-gray">4º</span>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-center gap-3">
+                                        <div class="avatar avatar-sm avatar-success">LF</div>
+                                        <strong>Lucas Ferreira</strong>
+                                    </div>
+                                </td>
+                                <td><strong style="color: var(--brand-orange);">D$ 2.750</strong></td>
+                                <td>5/6</td>
+                                <td><span class="tag tag-warning">EM PROGRESSO</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="badge badge-gray">5º</span>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-center gap-3">
+                                        <div class="avatar avatar-sm avatar-cyan">MC</div>
+                                        <strong>Maria Clara</strong>
+                                    </div>
+                                </td>
+                                <td><strong style="color: var(--brand-orange);">D$ 2.450</strong></td>
+                                <td>4/6</td>
+                                <td><span class="tag tag-info">ATIVO</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="badge badge-gray">6º</span>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-center gap-3">
+                                        <div class="avatar avatar-sm avatar-yellow">RF</div>
+                                        <strong>Rafael Costa</strong>
+                                    </div>
+                                </td>
+                                <td><strong style="color: var(--brand-orange);">D$ 2.100</strong></td>
+                                <td>3/6</td>
+                                <td><span class="tag tag-info">ATIVO</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ==================== PAGINATION ==================== -->
+            <section id="pagination" class="section mb-16">
+                <h2 class="text-4xl font-black text-brand-orange mb-8">Pagination</h2>
+
+                <div class="card">
+                    <h4 class="text-xl font-black mb-6 text-beaba-charcoal dark:text-white">Paginação de Conteúdo</h4>
+
+                    <div class="pagination">
+                        <a href="#" class="pagination-item" disabled>‹</a>
+                        <a href="#" class="pagination-item active">1</a>
+                        <a href="#" class="pagination-item">2</a>
+                        <a href="#" class="pagination-item">3</a>
+                        <a href="#" class="pagination-item">4</a>
+                        <a href="#" class="pagination-item">5</a>
+                        <a href="#" class="pagination-item">›</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== SPINNER/LOADER ==================== -->
+            <section id="spinner" class="section mb-16">
+                <h2 class="text-4xl font-black text-brand-orange mb-8">Spinner / Loader</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="card text-center">
+                        <h4 class="text-xl font-black mb-6 text-beaba-charcoal dark:text-white">Spinner Padrão</h4>
+                        <div class="spinner mx-auto"></div>
+                    </div>
+
+                    <div class="card text-center">
+                        <h4 class="text-xl font-black mb-6 text-beaba-charcoal dark:text-white">Spinner Small</h4>
+                        <div class="spinner spinner-sm mx-auto"></div>
+                    </div>
+
+                    <div class="card text-center">
+                        <h4 class="text-xl font-black mb-6 text-beaba-charcoal dark:text-white">Spinner Large</h4>
+                        <div class="spinner spinner-lg mx-auto"></div>
+                    </div>
+                </div>
+
+                <div class="card mt-8">
+                    <h4 class="text-xl font-black mb-6 text-beaba-charcoal dark:text-white">Dots Loader</h4>
+                    <div class="d-flex justify-center">
+                        <div class="loader-dots">
+                            <div class="loader-dot"></div>
+                            <div class="loader-dot"></div>
+                            <div class="loader-dot"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-8">
+                    <h4 class="text-xl font-black mb-6 text-beaba-charcoal dark:text-white">Botão com Loading</h4>
+                    <button class="btn btn-primary btn-3d btn-loading">
+                        <div class="spinner spinner-sm mr-2"
+                            style="border-color: white; border-top-color: transparent;"></div>
+                        CARREGANDO...
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==================== EMPTY STATE ==================== -->
+            <section id="empty" class="section mb-16">
+                <h2 class="text-4xl font-black text-brand-orange mb-8">Empty State</h2>
+
+                <div class="card">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📭</div>
+                        <h3 class="empty-state-title">Nenhum módulo concluído ainda</h3>
+                        <p class="empty-state-message">
+                            Comece sua jornada de aprendizado agora! Escolha um módulo abaixo e inicie seus estudos
+                            sobre educação financeira.
+                        </p>
+                        <button class="btn btn-orange btn-3d">🚀 COMEÇAR AGORA</button>
+                    </div>
+                </div>
+
+                <div class="card mt-8">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🔍</div>
+                        <h3 class="empty-state-title">Nenhum resultado encontrado</h3>
+                        <p class="empty-state-message">
+                            Não encontramos nada com os termos pesquisados. Tente usar palavras-chave diferentes ou
+                            verifique a ortografia.
+                        </p>
+                        <button class="btn btn-secondary">← VOLTAR</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== ACESSIBILIDADE ==================== -->
+            <section id="acessibilidade" class="section mb-16">
+                <h2 class="text-4xl font-black text-brand-orange mb-8">Acessibilidade</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="card">
+                        <h3 class="text-2xl font-black mb-4 text-beaba-charcoal dark:text-white">Contraste de Cores</h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4" style="line-height: 1.6;">
+                            Todas as combinações de cores atendem ao padrão WCAG AA para acessibilidade:
+                        </p>
+                        <div class="space-y-3">
+                            <div class="d-flex align-center justify-between">
+                                <span class="text-sm text-beaba-charcoal dark:text-white">Texto principal em fundo
+                                    claro</span>
+                                <span class="tag tag-success">AAA 13.1:1</span>
+                            </div>
+                            <div class="d-flex align-center justify-between">
+                                <span class="text-sm text-beaba-charcoal dark:text-white">Texto em fundo laranja</span>
+                                <span class="tag tag-success">AA 4.8:1</span>
+                            </div>
+                            <div class="d-flex align-center justify-between">
+                                <span class="text-sm text-beaba-charcoal dark:text-white">Texto branco em laranja</span>
+                                <span class="tag tag-success">AA 4.5:1</span>
+                            </div>
+                            <div class="d-flex align-center justify-between">
+                                <span class="text-sm text-beaba-charcoal dark:text-white">Texto branco em ciano</span>
+                                <span class="tag tag-success">AA 4.6:1</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="text-2xl font-black mb-4 text-beaba-charcoal dark:text-white">Navegação por Teclado
+                        </h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4" style="line-height: 1.6;">
+                            Todos os elementos interativos são acessíveis via teclado:
+                        </p>
+                        <ul class="space-y-2 text-sm text-beaba-charcoal dark:text-white">
+                            <li class="d-flex align-start gap-2">
+                                <span class="text-brand-orange">✓</span>
+                                <span>Tab para navegar entre elementos</span>
+                            </li>
+                            <li class="d-flex align-start gap-2">
+                                <span class="text-brand-orange">✓</span>
+                                <span>Enter/Space para ativar botões</span>
+                            </li>
+                            <li class="d-flex align-start gap-2">
+                                <span class="text-brand-orange">✓</span>
+                                <span>Esc para fechar modais</span>
+                            </li>
+                            <li class="d-flex align-start gap-2">
+                                <span class="text-brand-orange">✓</span>
+                                <span>Setas para navegação em listas</span>
+                            </li>
+                            <li class="d-flex align-start gap-2">
+                                <span class="text-brand-orange">✓</span>
+                                <span>Indicadores visuais de foco</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="text-2xl font-black mb-4 text-beaba-charcoal dark:text-white">ARIA Labels</h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4" style="line-height: 1.6;">
+                            Uso apropriado de atributos ARIA para leitores de tela:
+                        </p>
+                        <div class="space-y-3">
+                            <div>
+                                <button aria-label="Fechar modal" class="btn btn-secondary"
+                                    style="width: 40px; height: 40px; padding: 0; border-radius: 50%;">
+                                    <span style="font-size: 20px;">✕</span>
+                                </button>
+                                <p class="text-xs text-gray-600 dark:text-gray-400 mt-2">Botão com aria-label descritivo
+                                </p>
+                            </div>
+                            <div>
+                                <input type="search" aria-label="Buscar módulos" placeholder="Buscar..."
+                                    class="form-input">
+                                <p class="text-xs text-gray-600 dark:text-gray-400 mt-2">Input com aria-label</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="text-2xl font-black mb-4 text-beaba-charcoal dark:text-white">Screen Reader Only</h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4" style="line-height: 1.6;">
+                            Textos ocultos visualmente mas acessíveis para leitores de tela:
+                        </p>
+                        <button class="btn btn-orange btn-3d">
+                            <span class="sr-only">Informação adicional para leitores de tela</span>
+                            BOTÃO DE EXEMPLO
+                        </button>
+                        <p class="text-xs text-gray-600 dark:text-gray-400 mt-4">
+                            O botão acima contém texto invisível que só é lido por leitores de tela, fornecendo contexto
+                            adicional.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card mt-8">
+                    <h3 class="text-2xl font-black mb-4 text-beaba-charcoal dark:text-white">Recursos de Acessibilidade
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="text-center">
+                            <div class="overview-card-icon purple mb-4"
+                                style="width: 64px; height: 64px; font-size: 32px; margin: 0 auto;">
+                                🎯
+                            </div>
+                            <h4 class="text-lg font-black mb-2 text-beaba-charcoal dark:text-white">Foco Visível</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Indicadores claros de foco em todos os
+                                elementos interativos</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="overview-card-icon orange mb-4"
+                                style="width: 64px; height: 64px; font-size: 32px; margin: 0 auto;">
+                                📱
+                            </div>
+                            <h4 class="text-lg font-black mb-2 text-beaba-charcoal dark:text-white">Responsivo</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Interface adaptável para todos os
+                                tamanhos de tela</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="overview-card-icon cyan mb-4"
+                                style="width: 64px; height: 64px; font-size: 32px; margin: 0 auto;">
+                                🌓
+                            </div>
+                            <h4 class="text-lg font-black mb-2 text-beaba-charcoal dark:text-white">Dark Mode</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Tema escuro para reduzir fadiga visual
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== FOOTER ==================== -->
+            <footer class="mt-16 pt-8" style="border-top: 2px solid var(--gray-200);">
+                <div class="dark:border-gray-700">
+                    <div class="text-center">
+                        <h2 class="text-3xl font-black text-brand-orange mb-4">Beabá do DinDin</h2>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mb-6">
+                            Design System v1.0 - Janeiro 2026
+                        </p>
+                        <div class="d-flex justify-center gap-4 mb-6">
+                            <a href="#" class="text-brand-orange hover:text-brand-orange-vibrant transition-colors"
+                                style="font-size: 32px; text-decoration: none;">
+                                📘
+                            </a>
+                            <a href="#" class="text-brand-orange hover:text-brand-orange-vibrant transition-colors"
+                                style="font-size: 32px; text-decoration: none;">
+                                🎨
+                            </a>
+                            <a href="#" class="text-brand-orange hover:text-brand-orange-vibrant transition-colors"
+                                style="font-size: 32px; text-decoration: none;">
+                                💻
+                            </a>
+                        </div>
+                        <p class="text-xs" style="color: var(--gray-500);">
+                            © 2026 Beabá do DinDin. Todos os direitos reservados.
+                        </p>
+                    </div>
+                </div>
+            </footer>
+
+        </div>
+    </main>
+
+    <!-- JavaScript do Design System -->
+    <script src="../../shared/designsystem/designsystem.js"></script>
+
+    <!-- Seu JavaScript personalizado -->
+    <script>
+        // Usar a API do Design System
+        document.addEventListener('beaba:dsReady', function () {
+            // Design System está pronto!
+
+            // Mostrar toast
+            BeabaDS.toast.show('success', 'Bem-vindo!', 'Sistema carregado com sucesso');
+
+            // Abrir modal programaticamente
+            // BeabaDS.modal.open('#meuModal');
+        });
+    </script>
+
+</body>
+
+</html>

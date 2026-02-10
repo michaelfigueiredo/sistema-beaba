@@ -1,0 +1,289 @@
+/* ============================================
+   COMPANY DASHBOARD STYLES
+   ============================================ */
+
+/* Cores customizadas para os boxes */
+.bg-purple {
+    background-color: #9966cc !important;
+    color: #ffffff;
+}
+
+.bg-teal {
+    background-color: #00897b !important;
+    color: #ffffff;
+}
+
+/* Badges */
+.badge-primary {
+    background-color: #0066cc !important;
+    color: #ffffff !important;
+}
+
+.badge-success {
+    background-color: #28a745 !important;
+    color: #ffffff !important;
+}
+
+.badge-info {
+    background-color: #17a2b8 !important;
+    color: #ffffff !important;
+}
+
+/* Progress Bars */
+.progress {
+    background-color: #3a3a3a;
+    border-radius: 4px;
+    height: 24px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, #0066cc, #0052a3);
+    transition: width 0.3s ease;
+}
+
+/* Cards Melhorados */
+.small-box {
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.small-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+.small-box .inner {
+    padding: 12px 0;
+}
+
+.small-box .inner h3 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1;
+}
+
+.small-box .inner p {
+    font-size: 0.9rem;
+    margin: 8px 0 0 0;
+    opacity: 0.9;
+}
+
+.small-box .icon {
+    font-size: 3rem;
+    opacity: 0.15;
+    position: absolute;
+    right: 12px;
+    top: 8px;
+}
+
+.small-box .icon .material-icons {
+    font-size: 3rem;
+}
+
+/* Dark Mode para os boxes */
+html[data-theme="dark"] .small-box {
+    background: linear-gradient(135deg, #3a3a3a 0%, #2a2a2a 100%) !important;
+    border: 1px solid #4a4a4a;
+    color: #e0e0e0;
+}
+
+html[data-theme="dark"] .small-box.bg-info {
+    background: linear-gradient(135deg, #1e3a4c 0%, #1a2f3a 100%) !important;
+}
+
+html[data-theme="dark"] .small-box.bg-success {
+    background: linear-gradient(135deg, #1e4d2b 0%, #1a3a22 100%) !important;
+}
+
+html[data-theme="dark"] .small-box.bg-warning {
+    background: linear-gradient(135deg, #4d3d1a 0%, #3a2e14 100%) !important;
+}
+
+html[data-theme="dark"] .small-box.bg-primary {
+    background: linear-gradient(135deg, #1e3a5c 0%, #1a2f47 100%) !important;
+}
+
+html[data-theme="dark"] .small-box.bg-secondary {
+    background: linear-gradient(135deg, #3a3a3a 0%, #2a2a2a 100%) !important;
+}
+
+html[data-theme="dark"] .small-box.bg-purple {
+    background: linear-gradient(135deg, #4a2f6f 0%, #3a2356 100%) !important;
+}
+
+html[data-theme="dark"] .small-box.bg-teal {
+    background: linear-gradient(135deg, #1a4a46 0%, #153a35 100%) !important;
+}
+
+html[data-theme="dark"] .small-box.bg-danger {
+    background: linear-gradient(135deg, #4d1a1a 0%, #3a1414 100%) !important;
+}
+
+/* Table Styles */
+html[data-theme="dark"] .table {
+    color: #e0e0e0;
+}
+
+html[data-theme="dark"] .table thead th {
+    background-color: #3a3a3a;
+    color: #ffffff;
+    border-color: #4a4a4a;
+}
+
+html[data-theme="dark"] .table tbody tr {
+    border-color: #3a3a3a;
+}
+
+html[data-theme="dark"] .table tbody tr:hover {
+    background-color: #353535;
+}
+
+/* Card Improvements */
+html[data-theme="dark"] .card {
+    background-color: #2a2a2a;
+    border: 1px solid #3a3a3a;
+}
+
+html[data-theme="dark"] .card-header {
+    background-color: #3a3a3a;
+    border-bottom: 1px solid #4a4a4a;
+}
+
+html[data-theme="dark"] .card-title {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+html[data-theme="dark"] .card-body {
+    color: #e0e0e0;
+}
+
+/* Flex utilities */
+.d-flex {
+    display: flex;
+}
+
+.justify-content-between {
+    justify-content: space-between;
+}
+
+.mb-2 {
+    margin-bottom: 0.5rem;
+}
+
+.mb-3 {
+    margin-bottom: 1rem;
+}
+
+.mt-2 {
+    margin-top: 0.5rem;
+}
+
+.mt-4 {
+    margin-top: 1.5rem;
+}
+
+strong {
+    font-weight: 600;
+}
+
+/* ============================================
+   DASHBOARD IMPROVEMENTS
+   ============================================ */
+
+.content-header h1 {
+    margin-bottom: 0 !important;
+    font-size: 2.2rem !important;
+    font-weight: 700 !important;
+}
+
+.content-header p {
+    font-size: 0.9rem;
+    margin-top: 4px;
+}
+
+/* Quick Actions Card */
+.card-body > a {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+.btn {
+    padding: 10px 16px !important;
+    border-radius: 6px !important;
+    font-weight: 500 !important;
+    transition: all 0.2s ease !important;
+}
+
+.btn:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+}
+
+.btn .material-icons {
+    font-size: 18px !important;
+    vertical-align: middle !important;
+}
+
+/* Card Header Gradient */
+.card-header {
+    background: linear-gradient(135deg, var(--color-medium), var(--color-dark)) !important;
+}
+
+.card-header.bg-primary {
+    background: linear-gradient(135deg, #0066cc, #0052a3) !important;
+}
+
+.card-header.bg-info {
+    background: linear-gradient(135deg, #17a2b8, #1384a1) !important;
+}
+
+.card-header.bg-success {
+    background: linear-gradient(135deg, #28a745, #1e7e34) !important;
+}
+
+.card-header.bg-secondary {
+    background: linear-gradient(135deg, #6c757d, #5a6268) !important;
+}
+
+/* Small Box Enhancements */
+.small-box {
+    position: relative;
+    overflow: hidden;
+}
+
+.small-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.small-box .inner h3 {
+    font-size: 2.5rem !important;
+}
+
+.small-box .inner p {
+    font-size: 0.95rem !important;
+}
+
+/* Dashboard Grid */
+.row {
+    margin-bottom: 1.5rem !important;
+}
+
+.row.mt-2 {
+    margin-top: 1rem !important;
+}
+
+.row.mt-4 {
+    margin-top: 2rem !important;
+}

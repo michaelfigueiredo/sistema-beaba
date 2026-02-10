@@ -1,0 +1,54 @@
+.section-header {
+  padding: 0.8em 0;
+  border-bottom: 1px solid var(--color-dark);
+}
+
+.section-title {
+  font-size: 1.4em;
+  font-weight: 700;
+  color: var(--color-white);
+}
+
+.section-title {
+    font-size: 1.5em;
+    color: var(--color-light);
+    font-weight: 300;
+    margin-bottom: 1em;
+}
+
+.section-add-buttons {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    cursor: pointer;
+}
+
+.section-add-button-link {
+    color: var(--color-light);
+    transition: color 0.3s ease;
+}
+
+.section-add-button-link:hover {
+    color: var(--color-light-hover);
+}
+
+.section-add-button {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    color: var(--color-light);
+    text-decoration: none;
+    font-size: 1.2em;
+    font-weight: 300;
+}
+
+
+.section-table {
+    tr {
+        font-size: .9em !important;
+    }
+}
+
+.section-right {
+    text-align: right !important;
+}

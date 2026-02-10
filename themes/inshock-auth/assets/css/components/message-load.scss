@@ -1,0 +1,9 @@
+.message_load {
+    position: fixed;
+    top: 2em;
+    right: 2em;
+    width: 100%;
+    max-width: 220px;
+    z-index: var(--index-message) !important;
+    border-radius: var(--radius-medium);
+}

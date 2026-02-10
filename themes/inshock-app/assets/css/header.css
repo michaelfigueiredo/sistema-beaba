@@ -1,0 +1,303 @@
+/* ============================================
+   HEADER - NAVIGATION BAR
+   Prefixo: dashboard-
+   Design System: CSS Variables
+   ============================================ */
+
+/* ============================================
+   NAVBAR PRINCIPAL
+   ============================================ */
+.dashboard-navbar {
+    background-color: var(--white);
+    box-shadow: var(--shadow-sm);
+    padding: var(--space-4) var(--space-8);
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+    transition: var(--transition-all);
+}
+
+html.dark .dashboard-navbar {
+    background-color: #2d2d2d;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* ============================================
+   CONTAINER - LAYOUT FLEX
+   ============================================ */
+.dashboard-navbar-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-8);
+    width: 100%;
+    padding: 0 var(--space-8);
+}
+
+/* ============================================
+   LOGO
+   ============================================ */
+.dashboard-logo-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: var(--transition-fast);
+}
+
+.dashboard-logo-link:hover {
+    transform: scale(1.05);
+}
+
+.dashboard-logo {
+    height: 40px;
+    width: auto;
+    display: block;
+}
+
+/* ============================================
+   NAVEGAÇÃO - LINKS
+   ============================================ */
+.dashboard-nav-links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex: 1;
+    justify-content: center;
+}
+
+.dashboard-nav-links li {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.dashboard-nav-link {
+    display: inline-block;
+    padding: var(--space-3) var(--space-4);
+    text-decoration: none;
+    color: var(--beaba-charcoal);
+    font-size: var(--text-base);
+    font-weight: var(--font-medium);
+    border-radius: var(--radius-md);
+    transition: var(--transition-all);
+    white-space: nowrap;
+}
+
+.dashboard-nav-link:hover {
+    background-color: var(--bg-page);
+    color: var(--brand-orange);
+}
+
+html.dark .dashboard-nav-link {
+    color: #e0e0e0;
+}
+
+html.dark .dashboard-nav-link:hover {
+    background-color: #3a3a3a;
+    color: var(--brand-orange);
+}
+
+/* ============================================
+   SEÇÃO DO USUÁRIO
+   ============================================ */
+.dashboard-user-section {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    flex-shrink: 0;
+}
+
+/* ============================================
+   BOTÃO DE TEMA (Dark Mode Toggle)
+   ============================================ */
+.dashboard-theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--beaba-charcoal);
+    font-size: var(--text-lg);
+    transition: var(--transition-all);
+}
+
+.dashboard-theme-toggle:hover {
+    background-color: var(--bg-page);
+}
+
+html.dark .dashboard-theme-toggle {
+    color: #e0e0e0;
+}
+
+html.dark .dashboard-theme-toggle:hover {
+    background-color: #3a3a3a;
+}
+
+/* ============================================
+   NOME DO USUÁRIO
+   ============================================ */
+.dashboard-user-name {
+    display: inline-block;
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--beaba-charcoal);
+    padding: 0 var(--space-2);
+    transition: var(--transition-fast);
+}
+
+.dashboard-user-name:hover {
+    color: var(--brand-orange);
+}
+
+html.dark .dashboard-user-name {
+    color: #e0e0e0;
+}
+
+html.dark .dashboard-user-name:hover {
+    color: var(--brand-orange);
+}
+
+/* ============================================
+   AVATAR DO USUÁRIO
+   ============================================ */
+.dashboard-user-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg, var(--brand-orange) 0%, var(--brand-orange-vibrant) 100%);
+    color: var(--white);
+    font-size: var(--text-sm);
+    font-weight: var(--font-bold);
+    text-decoration: none;
+    transition: var(--transition-all);
+    box-shadow: var(--shadow-sm);
+}
+
+.dashboard-user-avatar:hover {
+    transform: scale(1.1);
+    box-shadow: var(--shadow-vibrant-orange-sm);
+}
+
+/* ============================================
+   RESPONSIVIDADE
+   ============================================ */
+
+/* Tablet (até 1024px) */
+@media (max-width: 1024px) {
+    .dashboard-navbar-container {
+        gap: var(--space-4);
+    }
+
+    .dashboard-nav-links {
+        gap: var(--space-4);
+    }
+
+    .dashboard-nav-link {
+        padding: var(--space-2) var(--space-3);
+        font-size: var(--text-sm);
+    }
+
+    .dashboard-user-name {
+        display: none;
+    }
+
+    .dashboard-user-avatar {
+        width: 36px;
+        height: 36px;
+        font-size: 12px;
+    }
+
+    .dashboard-theme-toggle {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+/* Mobile (até 768px) */
+@media (max-width: 768px) {
+    .dashboard-navbar {
+        padding: var(--space-3) var(--space-4);
+    }
+
+    .dashboard-navbar-container {
+        gap: var(--space-3);
+    }
+
+    .dashboard-nav-links {
+        gap: var(--space-2);
+    }
+
+    .dashboard-nav-link {
+        padding: var(--space-2) var(--space-2);
+        font-size: var(--text-xs);
+    }
+
+    .dashboard-logo {
+        height: 32px;
+    }
+
+    .dashboard-user-avatar {
+        width: 32px;
+        height: 32px;
+        font-size: 11px;
+    }
+
+    .dashboard-theme-toggle {
+        width: 32px;
+        height: 32px;
+        font-size: var(--text-md);
+    }
+}
+
+/* Extra Small (até 480px) */
+@media (max-width: 480px) {
+    .dashboard-navbar {
+        padding: var(--space-2) var(--space-3);
+    }
+
+    .dashboard-navbar-container {
+        gap: var(--space-2);
+    }
+
+    .dashboard-nav-links {
+        gap: var(--space-1);
+    }
+
+    .dashboard-nav-link {
+        padding: var(--space-1) var(--space-2);
+        font-size: 10px;
+    }
+
+    .dashboard-logo {
+        height: 28px;
+    }
+
+    .dashboard-user-avatar {
+        width: 28px;
+        height: 28px;
+        font-size: 9px;
+    }
+
+    .dashboard-theme-toggle {
+        width: 28px;
+        height: 28px;
+        font-size: var(--text-sm);
+    }
+
+    .dashboard-user-section {
+        gap: var(--space-3);
+    }
+}

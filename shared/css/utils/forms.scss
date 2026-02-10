@@ -1,0 +1,78 @@
+input,
+input:focus {
+    outline: none !important;
+    border: 1px solid var(--color-gray) !important;
+    background-color: var(--color-white);
+    font-size: var(--size-small12) !important;
+    color: var(--color-dark);
+    padding: 1em !important;
+    border-radius: 0 !important;
+}
+
+select,
+select:focus {
+    outline: none !important;
+    background-color: var(--color-white) !important;
+    font-size: var(--size-small12) !important;
+    font-weight: bold;
+    color: var(--color-dark) !important;
+}
+
+input[type=date]::-webkit-calendar-picker-indicator {
+    color-scheme: var(--color-secondary);
+    filter: invert(0.8);
+}
+
+// input[type=checkbox] {
+//     position: relative;
+//     cursor: pointer;
+//     color: var(--color-white) !important;
+// }
+
+// input[type=checkbox]:before {
+//     content: "";
+//     display: block;
+//     width: var(--size-normal);
+//     height: var(--size-normal);
+//     border: 2px solid var(--color-primary);
+//     border-radius: 3px;
+//     background-color: transparent;
+//     color: var(--color-white) !important;
+// }
+
+// input[type=checkbox]:checked:after {
+//     content: "";
+//     display: block;
+//     position: absolute;
+//     width: 5px;
+//     height: 10px;
+//     border: solid var(--color-primary);
+//     border-width: 0 2px 2px 0;
+//     -webkit-transform: rotate(45deg);
+//     -ms-transform: rotate(45deg);
+//     transform: rotate(45deg);
+//     color: var(--color-white) !important;
+
+//     top: 2px;
+//     left: 6px;
+// }
+
+::placeholder {
+    /* Chrome, Firefox, Opera, Safari 10.1+ */
+    color: var(--color-light);
+    opacity: 1;
+    font-size: var(--size-small12) !important;
+    /* Firefox */
+}
+
+:-ms-input-placeholder {
+    /* Internet Explorer 10-11 */
+    color: var(--color-light);
+    font-size: var(--size-small12) !important;
+}
+
+::-ms-input-placeholder {
+    /* Microsoft Edge */
+    color: var(--color-light);
+    font-size: var(--size-medium) !important;
+}

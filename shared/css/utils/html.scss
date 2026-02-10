@@ -1,0 +1,19 @@
+html,
+body {
+    font-family: var(--font-primary) !important;
+    font-size: var(--font-normal);
+    color: var(--color-light) !important;
+    background-color: var(--color-gray);
+    font-family: var(--font-primary) !important;
+    font-smooth: auto !important;
+}
+
+a {
+    text-decoration: none !important;
+    transition: .2s color, .2s background-color, .2 border-color !important;
+}
+
+ul {
+    padding: 0;
+    margin: 0;
+}

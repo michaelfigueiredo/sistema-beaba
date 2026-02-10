@@ -1,0 +1,32 @@
+
+.dashboard-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5em;
+    justify-content: flex-start; /* Importante */
+}
+
+
+.dashboard-box {
+    background-color: var(--color-medium) !important;
+    padding: 1.2em 2em;
+    min-width: 180px;
+    flex: 1 1 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    color: var(--color-dark);
+    font-weight: 500;
+}
+
+.dashboard-numero {
+    font-size: 1.5em;
+    font-weight: 800;
+    margin-bottom: 0.2em;
+}
+
+.dashboard-label {
+    font-size: 0.95em;
+    opacity: 0.9;
+}

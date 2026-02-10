@@ -1,0 +1,13 @@
+.navbar {
+    z-index: var(--index-menu);
+}
+
+.nav-link {
+    color: var(--color-blue);
+}
+
+.navbar__photo {
+    max-width: 40px !important;
+    max-height: 40px !important;
+    margin-left: 1em;
+}

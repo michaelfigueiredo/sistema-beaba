@@ -1,0 +1,33 @@
+.small-box {
+    padding: 1.2em 2em !important;
+}
+
+.card {
+    background-color: var(--color-dark) !important;
+    color: var(--color-white) !important;
+}
+
+.card a {
+    cursor: pointer !important;
+}
+
+tr:nth-child(even) {
+    background-color: var(--color-gray) !important;
+}
+
+.dt-container > div {
+    padding-bottom: 1em !important;
+}
+
+.modal-content {
+    background-color: var(--color-dark) !important;
+}
+
+/* Ícones das ações */
+.table i {
+    font-size: 1em;
+
+    &:hover {
+        color: var(--color-light) !important;
+    }
+}

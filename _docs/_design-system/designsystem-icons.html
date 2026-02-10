@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Beabá do DinDin — Sistema de Ícones SVG (Guia + Exemplos)</title>
+
+    <!-- Design System CSS -->
+    <link rel="stylesheet" href="../../shared/designsystem/designsystem.css">
+    <link rel="stylesheet" href="../../shared/designsystem/designsystem-grids.css">
+
+    <style>
+        /* Ajustes leves só para esta página (sem competir com o DS) */
+        .page {
+            padding: var(--space-12);
+        }
+
+        @media (max-width: 639px) {
+            .page {
+                padding: var(--space-6);
+            }
+        }
+
+        .section {
+            margin-bottom: var(--space-12);
+        }
+
+        .code {
+            background: var(--bg-secondary);
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-2xl);
+            padding: var(--space-6);
+            overflow: auto;
+            box-shadow: var(--shadow-sm);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--text-primary);
+            white-space: pre;
+        }
+
+        .demo-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-4);
+            align-items: center;
+        }
+
+        .demo-box {
+            background: var(--bg-card);
+            border-radius: var(--radius-super-xl);
+            box-shadow: var(--shadow-vibrant-orange-sm);
+            padding: var(--space-6);
+            border: 2px solid transparent;
+        }
+
+        .demo-box:hover {
+            border-color: var(--brand-orange-vibrant);
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-2) var(--space-4);
+            border-radius: var(--radius-full);
+            background: rgba(242, 101, 34, 0.08);
+            color: var(--brand-orange);
+            font-weight: var(--font-black);
+            font-size: var(--text-xs);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .kbd {
+            padding: 2px 8px;
+            border-radius: 8px;
+            border: 1px solid var(--gray-200);
+            background: var(--white);
+            font-weight: var(--font-bold);
+            font-size: 12px;
+        }
+
+        .icon-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: var(--space-4);
+        }
+
+        @media (max-width: 768px) {
+            .icon-preview-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .preview-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            padding: var(--space-4);
+            border-radius: var(--radius-2xl);
+            background: var(--bg-secondary);
+            border: 1px solid var(--gray-200);
+        }
+
+        .preview-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .preview-title {
+            font-weight: var(--font-black);
+            font-size: var(--text-sm);
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .preview-sub {
+            font-weight: var(--font-bold);
+            font-size: var(--text-xs);
+            color: var(--text-secondary);
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-3);
+            align-items: center;
+            justify-content: space-between;
+            margin-top: var(--space-6);
+        }
+
+        .toggle-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .inline-icon-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-full);
+            border: 2px solid var(--gray-200);
+            background: var(--white);
+            cursor: pointer;
+            transition: var(--transition-all);
+        }
+
+        .inline-icon-btn:hover {
+            border-color: var(--brand-orange);
+        }
+
+        .dark .inline-icon-btn {
+            background: var(--gray-800);
+            border-color: var(--gray-700);
+        }
+
+        .note {
+            font-size: var(--text-sm);
+            color: var(--text-secondary);
+            line-height: var(--leading-relaxed);
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: var(--space-8);
+            align-items: start;
+        }
+
+        @media (max-width: 1024px) {
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .checklist li {
+            margin: 8px 0;
+            color: var(--text-secondary);
+            font-size: var(--text-sm);
+            line-height: var(--leading-relaxed);
+        }
+
+        .anchor-links a {
+            font-weight: var(--font-bold);
+            text-decoration: none;
+            color: var(--brand-orange);
+        }
+
+        .anchor-links a:hover {
+            color: var(--brand-orange-vibrant);
+        }
+
+        /* Apenas para mostrar a "área segura" visualmente em um exemplo */
+        .safe-area-demo {
+            width: 96px;
+            height: 96px;
+            border-radius: var(--radius-2xl);
+            border: 2px dashed var(--gray-300);
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-secondary);
+        }
+
+        .safe-area-demo::before {
+            content: "Área segura (2px)";
+            position: absolute;
+            left: 50%;
+            top: -10px;
+            transform: translate(-50%, -100%);
+            font-size: 11px;
+            color: var(--gray-500);
+            white-space: nowrap;
+        }
+
+        .safe-area-inner {
+            width: calc(100% - 4px);
+            height: calc(100% - 4px);
+            border-radius: calc(var(--radius-2xl) - 2px);
+            border: 2px solid rgba(41, 197, 193, 0.3);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="navbar">
+        <a class="navbar-brand" href="#topo">Beabá do DinDin</a>
+
+        <ul class="navbar-nav">
+            <li><a class="navbar-link" href="#filosofia">Filosofia</a></li>
+            <li><a class="navbar-link" href="#especificacoes">Specs</a></li>
+            <li><a class="navbar-link" href="#tamanhos">Tamanhos</a></li>
+            <li><a class="navbar-link" href="#implementacao">Implementação</a></li>
+            <li><a class="navbar-link" href="#checklist">Checklist</a></li>
+        </ul>
+    </header>
+
+    <main id="topo" class="page container">
+        <!-- HERO -->
+        <section class="section">
+            <div class="card">
+                <div class="card-header">
+                    <div class="pill">Sistema de Ícones SVG</div>
+                    <h1 class="h1 mt-4">Guia completo + exemplos práticos</h1>
+                    <p class="text-body mt-3 text-secondary">
+                        Este documento padroniza criação, estilo, tamanhos, acessibilidade e uso (inline, biblioteca JS
+                        e carregamento externo)
+                        dos ícones do <strong>Beabá do DinDin</strong>.
+                    </p>
+                </div>
+
+                <div class="toolbar">
+                    <div class="toggle-wrap">
+                        <button class="btn btn-secondary btn-md" id="toggleThemeBtn" type="button">Alternar
+                            tema</button>
+                        <span class="note">Dica: teste contraste e fundos no claro/escuro.</span>
+                    </div>
+
+                    <div class="toggle-wrap">
+                        <button class="btn btn-primary btn-md" type="button" id="toastBtn">Testar Toast</button>
+                        <button class="btn btn-orange btn-md" type="button" id="openModalBtn">Abrir Modal</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUMÁRIO -->
+        <section class="section">
+            <div class="two-col">
+                <div class="demo-box">
+                    <h3 class="h3">Índice</h3>
+                    <div class="divider"></div>
+                    <div class="anchor-links space-y-2">
+                        <div><a href="#filosofia">1. Filosofia e visão geral</a></div>
+                        <div><a href="#especificacoes">2. Especificações técnicas</a></div>
+                        <div><a href="#estilos">3. Estilos visuais (outline / solid)</a></div>
+                        <div><a href="#tamanhos">4. Sistema de tamanhos</a></div>
+                        <div><a href="#categorias">5. Categorias e exemplos base</a></div>
+                        <div><a href="#implementacao">6. Implementação (Inline / Biblioteca / Externo)</a></div>
+                        <div><a href="#exemplos">7. Exemplos práticos (UI)</a></div>
+                        <div><a href="#checklist">8. Checklist de qualidade</a></div>
+                    </div>
+                </div>
+
+                <div class="demo-box">
+                    <h3 class="h3">Regras rápidas</h3>
+                    <div class="divider"></div>
+                    <ul class="checklist">
+                        <li><strong>Outline é padrão</strong>: <code>stroke="currentColor"</code>,
+                            <code>stroke-width="1.5"</code>, <code>round</code>.
+                        </li>
+                        <li><strong>Solid é seletivo</strong>: <code>fill="currentColor"</code> para
+                            destaque/legibilidade.</li>
+                        <li><strong>ViewBox</strong>: 24×24 (padrão) ou 20×20 (compacto).</li>
+                        <li><strong>Área segura</strong>: 2px de margem interna.</li>
+                        <li><strong>Cor via CSS</strong>: sempre herdar com <code>currentColor</code>.</li>
+                        <li><strong>Acessibilidade</strong>: <code>aria-hidden</code> decorativo;
+                            <code>aria-label</code> quando só ícone.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1. FILOSOFIA -->
+        <section id="filosofia" class="section">
+            <div class="card">
+                <h2 class="h2">1. Filosofia e visão geral</h2>
+                <p class="text-body mt-4 text-secondary">
+                    Os ícones servem para: (1) navegação intuitiva, (2) compreensão rápida de conceitos financeiros,
+                    (3) engajamento visual coeso. O sistema prioriza clareza, consistência, acessibilidade e
+                    portabilidade
+                    em HTML + CSS + JavaScript puro.
+                </p>
+
+                <div class="divider"></div>
+
+                <div class="icon-preview-grid">
+                    <div class="preview-item">
+                        <div class="icon-bg icon-bg-orange" style="padding: 12px;">
+                            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                                aria-hidden="true">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div class="preview-meta">
+                            <div class="preview-title">Claro</div>
+                            <div class="preview-sub">Metáfora universal</div>
+                        </div>
+                    </div>
+
+                    <div class="preview-item">
+                        <div class="icon-bg icon-bg-cyan" style="padding: 12px;">
+                            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                                aria-hidden="true">
+                                <path d="M23 6l-9.5 9.5-5-5L1 18" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M17 6h6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div class="preview-meta">
+                            <div class="preview-title">Funcional</div>
+                            <div class="preview-sub">Legível em qualquer tamanho</div>
+                        </div>
+                    </div>
+
+                    <div class="preview-item">
+                        <div class="icon-bg icon-bg-purple" style="padding: 12px;">
+                            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                                aria-hidden="true">
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" />
+                                <path d="M12 16v-4m0-4h.01" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <div class="preview-meta">
+                            <div class="preview-title">Acessível</div>
+                            <div class="preview-sub">Tema claro/escuro</div>
+                        </div>
+                    </div>
+
+                    <div class="preview-item">
+                        <div class="icon-bg icon-bg-orange" style="padding: 12px;">
+                            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                                aria-hidden="true">
+                                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div class="preview-meta">
+                            <div class="preview-title">Consistente</div>
+                            <div class="preview-sub">Grid e proporções</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SPECS -->
+        <section id="especificacoes" class="section">
+            <div class="card">
+                <h2 class="h2">2. Especificações técnicas</h2>
+
+                <div class="divider"></div>
+
+                <div class="two-col">
+                    <div>
+                        <h4 class="h4">Grid e Viewport</h4>
+                        <p class="text-body mt-3 text-secondary">
+                            <strong>Viewport base:</strong> <code>24x24</code><br>
+                            <strong>Viewport pequeno:</strong> <code>20x20</code><br>
+                            <strong>Grid:</strong> 1px (alinhamento interno)<br>
+                            <strong>Área segura:</strong> 2px (evita cortes)
+                        </p>
+
+                        <div class="mt-6">
+                            <h4 class="h4">Atributos SVG obrigatórios</h4>
+                            <div class="code mt-3">&lt;svg
+                                class="icon"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                                &gt;
+                                &lt;!-- conteúdo --&gt;
+                                &lt;/svg&gt;</div>
+                            <p class="note mt-3">
+                                Use <code>class="icon"</code> para controlar tamanho/cor via CSS. Ícones outline começam
+                                com <code>fill="none"</code>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="h4">Área segura (visual)</h4>
+                        <p class="text-body mt-3 text-secondary">
+                            Exemplo de “respiro” interno de 2px para evitar que traços/cantos encostem no limite do
+                            viewBox.
+                        </p>
+
+                        <div class="mt-6">
+                            <div class="safe-area-demo">
+                                <div class="safe-area-inner">
+                                    <svg class="icon-lg" viewBox="0 0 24 24" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                        <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8">
+                            <div class="alert alert-info">
+                                <div class="alert-icon">ⓘ</div>
+                                <div class="alert-content">
+                                    <div class="alert-title">Regra de ouro</div>
+                                    <div class="alert-message">
+                                        Sempre use <strong>currentColor</strong> em
+                                        <code>stroke</code>/<code>fill</code> para herdar cor do contexto.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ESTILOS -->
+        <section id="estilos" class="section">
+            <div class="card">
+                <h2 class="h2">3. Estilos visuais</h2>
+
+                <div class="divider"></div>
+
+                <div class="two-col">
+                    <div class="demo-box">
+                        <div class="pill">Outline (padrão)</div>
+                        <h3 class="h3 mt-4">90% dos casos</h3>
+                        <p class="text-body mt-3 text-secondary">
+                            Linhas limpas, cantos arredondados, consistência. Ideal para navegação, status e conceitos
+                            financeiros.
+                        </p>
+
+                        <div class="demo-row mt-6">
+                            <svg class="icon-xl" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                                aria-hidden="true">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+
+                            <div class="note">
+                                <div><strong>stroke:</strong> currentColor</div>
+                                <div><strong>stroke-width:</strong> 1.5 (2 para destaque)</div>
+                                <div><strong>linecap/join:</strong> round</div>
+                            </div>
+                        </div>
+
+                        <div class="code mt-6">&lt;svg class="icon" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg"&gt;
+                            &lt;path
+                            d="M12 2L2 7l10 5 10-5-10-5z"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            /&gt;
+                            &lt;/svg&gt;</div>
+                    </div>
+
+                    <div class="demo-box">
+                        <div class="pill">Solid (seletivo)</div>
+                        <h3 class="h3 mt-4">10% dos casos</h3>
+                        <p class="text-body mt-3 text-secondary">
+                            Formas preenchidas para impacto e legibilidade em tamanhos pequenos (ações primárias,
+                            medalhas, social).
+                        </p>
+
+                        <div class="demo-row mt-6">
+                            <svg class="icon-xl" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                                aria-hidden="true">
+                                <path
+                                    d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
+                                    fill="currentColor" />
+                            </svg>
+
+                            <div class="note">
+                                <div><strong>fill:</strong> currentColor</div>
+                                <div>Evite <code>stroke</code> desnecessário</div>
+                            </div>
+                        </div>
+
+                        <div class="code mt-6">&lt;svg class="icon" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg"&gt;
+                            &lt;path
+                            d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12
+                            2z"
+                            fill="currentColor"
+                            /&gt;
+                            &lt;/svg&gt;</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. TAMANHOS -->
+        <section id="tamanhos" class="section">
+            <div class="card">
+                <h2 class="h2">4. Sistema de tamanhos</h2>
+                <p class="text-body mt-4 text-secondary">
+                    Padrão do sistema: <code>.icon-xs (16)</code>, <code>.icon-sm (20)</code>, <code>.icon (24)</code>,
+                    <code>.icon-lg (32)</code>, <code>.icon-xl (48)</code>.
+                </p>
+
+                <div class="divider"></div>
+
+                <div class="demo-row">
+                    <div class="preview-item">
+                        <svg class="icon-xs" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                            aria-hidden="true">
+                            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                        <div class="preview-meta">
+                            <div class="preview-title">16px</div>
+                            <div class="preview-sub">Inline / badges</div>
+                        </div>
+                    </div>
+
+                    <div class="preview-item">
+                        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                            aria-hidden="true">
+                            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                        <div class="preview-meta">
+                            <div class="preview-title">20px</div>
+                            <div class="preview-sub">Botões / inputs</div>
+                        </div>
+                    </div>
+
+                    <div class="preview-item">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                            aria-hidden="true">
+                            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                        <div class="preview-meta">
+                            <div class="preview-title">24px</div>
+                            <div class="preview-sub">Padrão UI</div>
+                        </div>
+                    </div>
+
+                    <div class="preview-item">
+                        <svg class="icon-lg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                            aria-hidden="true">
+                            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                        <div class="preview-meta">
+                            <div class="preview-title">32px</div>
+                            <div class="preview-sub">Headers / cards</div>
+                        </div>
+                    </div>
+
+                    <div class="preview-item">
+                        <svg class="icon-xl" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                            aria-hidden="true">
+                            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                        <div class="preview-meta">
+                            <div class="preview-title">48px</div>
+                            <div class="preview-sub">Empty states</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code mt-6">&lt;!-- Uso no HTML --&gt;
+                    &lt;svg class="icon-xs" viewBox="0 0 24 24"&gt;...&lt;/svg&gt;
+                    &lt;svg class="icon-sm" viewBox="0 0 24 24"&gt;...&lt;/svg&gt;
+                    &lt;svg class="icon" viewBox="0 0 24 24"&gt;...&lt;/svg&gt;
+                    &lt;svg class="icon-lg" viewBox="0 0 24 24"&gt;...&lt;/svg&gt;
+                    &lt;svg class="icon-xl" viewBox="0 0 24 24"&gt;...&lt;/svg&gt;</div>
+            </div>
+        </section>
+
+        <!-- 5. CATEGORIAS -->
+        <section id="categorias" class="section">
+            <div class="card">
+                <h2 class="h2">5. Categorias de ícones (exemplos base)</h2>
+                <p class="text-body mt-4 text-secondary">
+                    Abaixo estão exemplos por categoria seguindo o padrão de stroke/fill, tamanhos e herança de cor.
+                </p>
+
+                <div class="divider"></div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="demo-box">
+                        <div class="pill">Tema</div>
+                        <div class="demo-row mt-4">
+                            <button class="inline-icon-btn" type="button" aria-label="Tema claro">
+                                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                                    aria-hidden="true">
+                                    <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.5" />
+                                    <path d="M12 1v6m0 6v6M23 12h-6m-6 0H1" stroke="currentColor" stroke-width="1.5"
+                                        stroke-linecap="round" />
+                                </svg>
+                            </button>
+
+                            <button class="inline-icon-btn" type="button" aria-label="Tema escuro">
+                                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                                    aria-hidden="true">
+                                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor"
+                                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="note mt-4">Sun/Moon para alternância de tema.</p>
+                    </div>
+
+                    <div class="demo-box">
+                        <div class="pill">Navegação</div>
+                        <div class="demo-row mt-4">
+                            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                                aria-hidden="true">
+                                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <span class="note">Chevron Down</span>
+                        </div>
+                    </div>
+
+                    <div class="demo-box">
+                        <div class="pill">Pilar</div>
+                        <div class="demo-row mt-4">
+                            <div class="icon-bg icon-bg-orange" style="padding: 12px;">
+                                <svg class="icon-lg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                                    aria-hidden="true">
+                                    <path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"
+                                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                            <span class="note">Earn (Ganhar)</span>
+                        </div>
+                    </div>
+
+                    <div class="demo-box">
+                        <div class="pill">Status</div>
+                        <div class="demo-row mt-4">
+                            <div class="icon-bg icon-bg-success" style="padding: 12px;">
+                                <svg class="icon-lg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                                    aria-hidden="true">
+                                    <circle cx="12" cy="12" r="10" fill="currentColor" opacity="0.2" />
+                                    <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                            <span class="note">Sucesso</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. IMPLEMENTAÇÃO -->
+        <section id="implementacao" class="section">
+            <div class="card">
+                <h2 class="h2">6. Guia de implementação</h2>
+                <p class="text-body mt-4 text-secondary">
+                    Três formas suportadas: (1) SVG inline (recomendado), (2) biblioteca JS centralizada, (3) carregar
+                    SVG externo.
+                </p>
+
+                <div class="divider"></div>
+
+                <!-- 6.1 INLINE -->
+                <div class="demo-box">
+                    <div class="pill">Método 1 — SVG Inline (Recomendado)</div>
+                    <h3 class="h3 mt-4">Controle total via CSS + acessibilidade</h3>
+
+                    <div class="demo-row mt-6">
+                        <button class="btn btn-primary btn-md" type="button">
+                            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                                aria-hidden="true">
+                                <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                            Próximo
+                        </button>
+
+                        <span class="note">
+                            Se o ícone é só decorativo dentro de um botão com texto, use
+                            <code>aria-hidden="true"</code>.
+                        </span>
+                    </div>
+
+                    <div class="code mt-6">&lt;button class="btn btn-primary btn-md" type="button"&gt;
+                        &lt;svg class="icon-sm" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"&gt;
+                        &lt;path d="M5 12h14M12 5l7 7-7 7"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/&gt;
+                        &lt;/svg&gt;
+                        Próximo
+                        &lt;/button&gt;</div>
+                </div>
+
+                <!-- 6.2 BIBLIOTECA -->
+                <div class="demo-box mt-8">
+                    <div class="pill">Método 2 — Biblioteca JS (BeabaIcons)</div>
+                    <h3 class="h3 mt-4">Reuso e manutenção centralizada</h3>
+
+                    <p class="text-body mt-3 text-secondary">
+                        A página já vem com uma biblioteca mínima <code>BeabaIcons</code> (abaixo) para demonstrar o
+                        padrão.
+                        Você pode mover isso para seu <code>icons.js</code>.
+                    </p>
+
+                    <div class="demo-row mt-6">
+                        <div class="icon-bg icon-bg-cyan" style="padding: 12px;">
+                            <div id="libIcon1"></div>
+                        </div>
+
+                        <div class="icon-bg icon-bg-orange" style="padding: 12px;">
+                            <div id="libIcon2"></div>
+                        </div>
+
+                        <div class="note">
+                            Exemplo:
+                            <code>BeabaIcons.render('earn', { size: 'lg', className: 'text-brand-orange' })</code>
+                        </div>
+                    </div>
+
+                    <div class="code mt-6">const BeabaIcons = {
+                        earn: `&lt;svg class="icon" viewBox="0 0 24 24" fill="none"
+                        xmlns="http://www.w3.org/2000/svg"&gt;
+                        &lt;path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"
+                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/&gt;
+                        &lt;/svg&gt;`,
+                        checkCircle: `&lt;svg class="icon" viewBox="0 0 24 24" fill="none"
+                        xmlns="http://www.w3.org/2000/svg"&gt;
+                        &lt;circle cx="12" cy="12" r="10" fill="currentColor" opacity="0.2"/&gt;
+                        &lt;path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round"/&gt;
+                        &lt;/svg&gt;`,
+                        render(iconName, options = {}) {
+                        const icon = this[iconName];
+                        if (!icon) return '';
+                        const sizeClass = options.size ? `icon-${options.size}` : 'icon';
+                        const extra = options.className ? ` ${options.className}` : '';
+                        return icon.replace('class="icon"', `class="${sizeClass}${extra}"`);
+                        }
+                        };</div>
+                </div>
+
+                <!-- 6.3 EXTERNO -->
+                <div class="demo-box mt-8">
+                    <div class="pill">Método 3 — Carregar SVG Externo</div>
+                    <h3 class="h3 mt-4">Cache + separação de arquivos</h3>
+
+                    <p class="text-body mt-3 text-secondary">
+                        Use quando o SVG estiver em <code>/assets/icons/</code> (ou equivalente). O loader injeta o SVG
+                        no DOM
+                        e aplica classes (<code>icon</code>, tamanho, etc.).
+                    </p>
+
+                    <div class="demo-row mt-6">
+                        <button class="btn btn-secondary btn-md" id="loadExternalBtn" type="button">
+                            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                                aria-hidden="true">
+                                <path d="M12 3v10m0 0l4-4m-4 4l-4-4" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M4 17v3h16v-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            Carregar externo (demo)
+                        </button>
+
+                        <div class="icon-bg icon-bg-purple" style="padding: 12px;">
+                            <div id="externalTarget" class="d-flex align-center justify-center"
+                                style="width: 48px; height: 48px;"></div>
+                        </div>
+
+                        <span class="note">Se não houver arquivo real, a demo mostra um fallback.</span>
+                    </div>
+
+                    <div class="code mt-6">async function loadSVG(url, targetElement, options = {}) {
+                        try {
+                        const res = await fetch(url);
+                        const svgText = await res.text();
+
+                        const parser = new DOMParser();
+                        const doc = parser.parseFromString(svgText, 'image/svg+xml');
+                        const svg = doc.querySelector('svg');
+                        if (!svg) throw new Error('SVG inválido');
+
+                        // Classes
+                        svg.classList.add(options.size ? `icon-${options.size}` : 'icon');
+                        if (options.className) svg.classList.add(...options.className.split(' '));
+
+                        targetElement.innerHTML = '';
+                        targetElement.appendChild(svg);
+                        } catch (e) {
+                        console.error('Erro ao carregar SVG:', e);
+                        }
+                        }</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. EXEMPLOS PRÁTICOS -->
+        <section id="exemplos" class="section">
+            <div class="card">
+                <h2 class="h2">7. Exemplos práticos (UI)</h2>
+
+                <div class="divider"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Card de módulo -->
+                    <div class="card module-card">
+                        <div class="card-header">
+                            <div class="icon-bg icon-bg-orange" style="padding: 12px;">
+                                <svg class="icon-lg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                                    aria-hidden="true">
+                                    <path d="M22 10l-10 5-10-5 10-5 10 5z" stroke="currentColor" stroke-width="1.5"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                    <path d="M2 10v7a2 2 0 0 0 1 1.73l9 5.2 9-5.2A2 2 0 0 0 22 17v-7"
+                                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                            </div>
+
+                            <div class="module-card-status in-progress mt-4">Em progresso</div>
+                            <div class="card-title">Módulo 3 — Investir</div>
+                            <div class="card-text">Conteúdo prático, exemplos e desafios para fixar conceitos.</div>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="progress-wrapper">
+                                <div class="progress-header">
+                                    <div class="progress-label">Progresso</div>
+                                    <div class="progress-value">75%</div>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar" style="width: 75%"></div>
+                                </div>
+                            </div>
+
+                            <div class="badge badge-cyan mt-4">
+                                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                                    aria-hidden="true">
+                                    <path d="M23 6l-9.5 9.5-5-5L1 18" stroke="currentColor" stroke-width="1.5"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                    <path d="M17 6h6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                                Recomendações ativas
+                            </div>
+                        </div>
+
+                        <div class="card-footer">
+                            <button class="btn btn-orange btn-md btn-3d" type="button">
+                                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                                    aria-hidden="true">
+                                    <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                Continuar
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Toast demo -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-subtitle">Toast</div>
+                            <div class="card-title">Notificações com ícones</div>
+                            <div class="card-text">
+                                Ícones de status com preenchimento leve (<code>opacity</code>) + traço mais forte para o
+                                símbolo.
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="demo-row">
+                                <button class="btn btn-success btn-md" type="button" id="toastSuccessBtn">
+                                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="10" fill="currentColor" opacity="0.2" />
+                                        <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                    Sucesso
+                                </button>
+
+                                <button class="btn btn-error btn-md" type="button" id="toastErrorBtn">
+                                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="10" fill="currentColor" opacity="0.2" />
+                                        <path d="M15 9l-6 6M9 9l6 6" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" />
+                                    </svg>
+                                    Erro
+                                </button>
+
+                                <button class="btn btn-secondary btn-md" type="button" id="toastInfoBtn">
+                                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" />
+                                        <path d="M12 16v-4m0-4h.01" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" />
+                                    </svg>
+                                    Info
+                                </button>
+                            </div>
+
+                            <div class="alert alert-warning mt-6">
+                                <div class="alert-icon">⚠</div>
+                                <div class="alert-content">
+                                    <div class="alert-title">Acessibilidade</div>
+                                    <div class="alert-message">
+                                        Se o botão tiver só ícone, use <code>aria-label</code>. Se tiver texto, marque o
+                                        ícone como decorativo:
+                                        <code>aria-hidden="true"</code>.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-footer note">
+                            Atalho: <span class="kbd">Esc</span> fecha modal (quando aberto).
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. CHECKLIST -->
+        <section id="checklist" class="section">
+            <div class="card">
+                <h2 class="h2">8. Checklist de qualidade</h2>
+
+                <div class="divider"></div>
+
+                <div class="two-col">
+                    <div class="demo-box">
+                        <h4 class="h4">Estrutura SVG</h4>
+                        <ul class="checklist mt-4">
+                            <li>✅ <code>viewBox="0 0 24 24"</code> (ou <code>20 20</code>) definido</li>
+                            <li>✅ <code>xmlns</code> presente</li>
+                            <li>✅ Classe aplicada (<code>icon</code> + variações)</li>
+                            <li>✅ Área segura interna (~2px)</li>
+                        </ul>
+
+                        <h4 class="h4 mt-8">Outline</h4>
+                        <ul class="checklist mt-4">
+                            <li>✅ <code>stroke="currentColor"</code></li>
+                            <li>✅ <code>stroke-width="1.5"</code> (ou 2 em destaque)</li>
+                            <li>✅ <code>stroke-linecap="round"</code></li>
+                            <li>✅ <code>stroke-linejoin="round"</code></li>
+                        </ul>
+
+                        <h4 class="h4 mt-8">Solid</h4>
+                        <ul class="checklist mt-4">
+                            <li>✅ <code>fill="currentColor"</code></li>
+                            <li>✅ Sem <code>stroke</code> desnecessário</li>
+                        </ul>
+                    </div>
+
+                    <div class="demo-box">
+                        <h4 class="h4">Acessibilidade e performance</h4>
+                        <ul class="checklist mt-4">
+                            <li>✅ Decorativo: <code>aria-hidden="true"</code></li>
+                            <li>✅ Botão só com ícone: <code>aria-label</code></li>
+                            <li>✅ Contraste AA (alvo: 4.5:1)</li>
+                            <li>✅ Prefira inline para ícones frequentes (menos requisições)</li>
+                            <li>✅ Otimize SVG (paths simples, sem lixo)</li>
+                            <li>✅ Teste 16px → 48px</li>
+                            <li>✅ Teste em tema escuro</li>
+                        </ul>
+
+                        <div class="alert alert-success mt-8">
+                            <div class="alert-icon">✓</div>
+                            <div class="alert-content">
+                                <div class="alert-title">Meta</div>
+                                <div class="alert-message">Ícones coerentes, legíveis, acessíveis e “plugáveis” no
+                                    Design System.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal exemplo (estrutura) -->
+    <div class="modal-overlay hidden" id="meuModal" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="meuModalTitulo">
+            <div class="modal-header">
+                <div class="modal-title" id="meuModalTitulo">Modal de exemplo</div>
+                <button class="modal-close" type="button" id="closeModalBtn" aria-label="Fechar modal">
+                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true">
+                        <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="text-body text-secondary">
+                    Este modal serve para testar ícones em ações críticas e no tema escuro.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary btn-md" type="button" id="cancelModalBtn">Fechar</button>
+                <button class="btn btn-primary btn-md" type="button" id="confirmModalBtn">
+                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" fill="currentColor" opacity="0.2" />
+                        <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    Confirmar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript do Design System -->
+    <script src="../../shared/designsystem/designsystem.js"></script>
+
+    <!-- Seu JavaScript personalizado -->
+    <script>
+        // =========================================
+        // Biblioteca mínima (demo) para exemplificar
+        // (Em produção, mova para icons.js do projeto)
+        // =========================================
+        const BeabaIcons = {
+            earn: `<svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"
+          stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`,
+            checkCircle: `<svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" fill="currentColor" opacity="0.2"/>
+        <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`,
+            render(iconName, options = {}) {
+                const icon = this[iconName];
+                if (!icon) return '';
+                const sizeClass = options.size ? `icon-${options.size}` : 'icon';
+                const extra = options.className ? ` ${options.className}` : '';
+                return icon.replace('class="icon"', `class="${sizeClass}${extra}"`);
+            }
+        };
+
+        // =========================================
+        // Helpers (modal simples para demo local)
+        // =========================================
+        function openLocalModal(selector) {
+            const overlay = document.querySelector(selector);
+            if (!overlay) return;
+            overlay.classList.remove('hidden');
+            overlay.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLocalModal(selector) {
+            const overlay = document.querySelector(selector);
+            if (!overlay) return;
+            overlay.classList.add('hidden');
+            overlay.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+
+        async function loadSVG(url, targetElement, options = {}) {
+            try {
+                const res = await fetch(url);
+                const svgText = await res.text();
+
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(svgText, 'image/svg+xml');
+                const svg = doc.querySelector('svg');
+                if (!svg) throw new Error('SVG inválido');
+
+                svg.classList.add(options.size ? `icon-${options.size}` : 'icon');
+                if (options.className) svg.classList.add(...options.className.split(' '));
+
+                targetElement.innerHTML = '';
+                targetElement.appendChild(svg);
+            } catch (e) {
+                console.error('Erro ao carregar SVG:', e);
+
+                // fallback visual (para a página não ficar "muda")
+                targetElement.innerHTML = BeabaIcons.render('checkCircle', { size: 'lg' });
+            }
+        }
+
+        // =========================================
+        // Usar a API do Design System
+        // =========================================
+        document.addEventListener('beaba:dsReady', function () {
+            // Design System está pronto!
+            BeabaDS.toast.show('success', 'Bem-vindo!', 'Sistema carregado com sucesso');
+
+            // Renderizar exemplos da biblioteca
+            document.getElementById('libIcon1').innerHTML = BeabaIcons.render('earn', { size: 'lg', className: 'text-brand-cyan' });
+            document.getElementById('libIcon2').innerHTML = BeabaIcons.render('checkCircle', { size: 'lg', className: 'text-success' });
+
+            // Botões de toast
+            document.getElementById('toastBtn').addEventListener('click', () => {
+                BeabaDS.toast.show('success', 'OK!', 'Toast disparado via Design System');
+            });
+
+            document.getElementById('toastSuccessBtn').addEventListener('click', () => {
+                BeabaDS.toast.show('success', 'Sucesso!', 'Ação realizada com sucesso.');
+            });
+
+            document.getElementById('toastErrorBtn').addEventListener('click', () => {
+                BeabaDS.toast.show('error', 'Erro!', 'Não foi possível processar sua solicitação.');
+            });
+
+            document.getElementById('toastInfoBtn').addEventListener('click', () => {
+                BeabaDS.toast.show('info', 'Informação', 'Novo conteúdo disponível no módulo 3.');
+            });
+
+            // Modal
+            document.getElementById('openModalBtn').addEventListener('click', () => {
+                // Se existir API do DS para modal, use:
+                // BeabaDS.modal.open('#meuModal');
+                // Caso contrário, fallback local:
+                openLocalModal('#meuModal');
+            });
+
+            document.getElementById('closeModalBtn').addEventListener('click', () => closeLocalModal('#meuModal'));
+            document.getElementById('cancelModalBtn').addEventListener('click', () => closeLocalModal('#meuModal'));
+            document.getElementById('confirmModalBtn').addEventListener('click', () => {
+                closeLocalModal('#meuModal');
+                BeabaDS.toast.show('success', 'Confirmado!', 'Ação realizada com sucesso.');
+            });
+
+            // Fecha modal com ESC (fallback)
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeLocalModal('#meuModal');
+            });
+
+            // Clique fora fecha (fallback)
+            document.getElementById('meuModal').addEventListener('click', (e) => {
+                if (e.target && e.target.id === 'meuModal') closeLocalModal('#meuModal');
+            });
+
+            // Tema
+            document.getElementById('toggleThemeBtn').addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+            });
+
+            // External SVG demo
+            document.getElementById('loadExternalBtn').addEventListener('click', async () => {
+                const target = document.getElementById('externalTarget');
+                // Ajuste o path conforme seu projeto real:
+                await loadSVG('../../shared/assets/icons/earn.svg', target, { size: 'lg' });
+            });
+        });
+    </script>
+</body>
+
+</html>

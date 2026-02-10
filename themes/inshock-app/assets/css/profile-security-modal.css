@@ -1,0 +1,444 @@
+/* =====================================================
+   SECURITY MODAL STYLES - Profile Password Change
+   ===================================================== */
+
+/* Modal Overlay */
+.security-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.security-modal-overlay.active {
+    display: flex;
+}
+
+/* Modal Container - Light Mode (Default) */
+.security-modal {
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: slideUp 0.3s ease-in-out;
+    border: 1px solid #e0e0e0;
+}
+
+/* Modal Container - Dark Mode */
+html[data-theme="dark"] .security-modal {
+    background-color: #2a2a2a;
+    border-color: #3a3a3a;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* Modal Header - Light Mode */
+.security-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 32px;
+    border-bottom: 1px solid #e0e0e0;
+    background: linear-gradient(135deg, rgba(242, 101, 34, 0.08), rgba(0, 150, 180, 0.04));
+}
+
+/* Modal Header - Dark Mode */
+html[data-theme="dark"] .security-modal-header {
+    border-bottom-color: #3a3a3a;
+    background: linear-gradient(135deg, rgba(242, 101, 34, 0.1), rgba(0, 150, 180, 0.05));
+}
+
+/* Modal Title - Light Mode */
+.security-modal-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Modal Title - Dark Mode */
+html[data-theme="dark"] .security-modal-title {
+    color: #ffffff;
+}
+
+.security-modal-title i {
+    color: #F26522;
+}
+
+/* Modal Close Button - Light Mode */
+.security-modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #909090;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 0;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+}
+
+/* Modal Close Button - Dark Mode */
+html[data-theme="dark"] .security-modal-close {
+    color: #b0b0b0;
+}
+
+.security-modal-close:hover {
+    background-color: rgba(242, 101, 34, 0.2);
+    color: #F26522;
+    transform: rotate(90deg);
+}
+
+/* Modal Body */
+.security-modal-body {
+    padding: 32px;
+}
+
+/* Form Group */
+.security-form-group {
+    margin-bottom: 24px;
+}
+
+.security-form-group:last-of-type {
+    margin-bottom: 32px;
+}
+
+/* Form Label - Light Mode */
+.security-form-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Form Label - Dark Mode */
+html[data-theme="dark"] .security-form-label {
+    color: #ffffff;
+}
+
+/* Input Wrapper with Toggle */
+.security-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Form Input - Light Mode */
+.security-form-input {
+    width: 100%;
+    padding: 12px 40px 12px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    background-color: #f5f5f5;
+    color: #1a1a1a;
+    font-size: 14px;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+/* Form Input - Dark Mode */
+html[data-theme="dark"] .security-form-input {
+    border-color: #4a4a4a;
+    background-color: #1a1a1a;
+    color: #ffffff;
+}
+
+.security-form-input:focus {
+    outline: none;
+    border-color: #F26522;
+    box-shadow: 0 0 0 3px rgba(242, 101, 34, 0.1);
+}
+
+/* Form Input Placeholder - Light Mode */
+.security-form-input::placeholder {
+    color: #b0b0b0;
+}
+
+/* Form Input Placeholder - Dark Mode */
+html[data-theme="dark"] .security-form-input::placeholder {
+    color: #909090;
+}
+
+/* Toggle Password Button - Light Mode */
+.security-toggle-password {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    color: #909090;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 8px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Toggle Password Button - Dark Mode */
+html[data-theme="dark"] .security-toggle-password {
+    color: #b0b0b0;
+}
+
+.security-toggle-password:hover {
+    color: #F26522;
+}
+
+/* Form Help Text - Light Mode */
+.security-form-help {
+    display: block;
+    font-size: 12px;
+    color: #909090;
+    margin-top: 6px;
+}
+
+/* Form Help Text - Dark Mode */
+html[data-theme="dark"] .security-form-help {
+    color: #909090;
+}
+
+.security-form-help.error {
+    color: #ff6b6b;
+}
+
+.security-form-help.success {
+    color: #10B981;
+}
+
+/* Password Requirements - Light Mode */
+.security-requirements {
+    background-color: rgba(242, 101, 34, 0.08);
+    border-left: 4px solid #F26522;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+/* Password Requirements - Dark Mode */
+html[data-theme="dark"] .security-requirements {
+    background-color: rgba(242, 101, 34, 0.1);
+}
+
+/* Requirements Title - Light Mode */
+.security-requirements-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #1a1a1a;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 0 12px 0;
+}
+
+/* Requirements Title - Dark Mode */
+html[data-theme="dark"] .security-requirements-title {
+    color: #ffffff;
+}
+
+.security-requirements-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Requirements List Item - Light Mode */
+.security-requirements-list li {
+    font-size: 12px;
+    color: #909090;
+    padding: 6px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+/* Requirements List Item - Dark Mode */
+html[data-theme="dark"] .security-requirements-list li {
+    color: #b0b0b0;
+}
+
+/* Requirements Icon - Light Mode */
+.security-requirements-list li i {
+    font-size: 8px;
+    color: #d0d0d0;
+}
+
+/* Requirements Icon - Dark Mode */
+html[data-theme="dark"] .security-requirements-list li i {
+    color: #4a4a4a;
+}
+
+.security-requirements-list li.met {
+    color: #10B981;
+}
+
+.security-requirements-list li.met i {
+    color: #10B981;
+}
+
+/* Modal Footer - Light Mode */
+.security-modal-footer {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: flex-end;
+    padding-top: 24px;
+    border-top: 1px solid #e0e0e0;
+}
+
+/* Modal Footer - Dark Mode */
+html[data-theme="dark"] .security-modal-footer {
+    border-top-color: #3a3a3a;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Button Styles */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+.btn-lg {
+    padding: 12px 24px;
+    font-size: 14px;
+}
+
+/* Primary Button - Light Mode */
+.btn-primary {
+    background-color: #F26522;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: #e05515;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(242, 101, 34, 0.3);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Secondary Button - Light Mode */
+.btn-secondary {
+    background-color: #e0e0e0;
+    color: #1a1a1a;
+}
+
+.btn-secondary:hover {
+    background-color: #d0d0d0;
+}
+
+/* Secondary Button - Dark Mode */
+html[data-theme="dark"] .btn-secondary {
+    background-color: #4a4a4a;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .btn-secondary:hover {
+    background-color: #5a5a5a;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .security-modal {
+        width: 95%;
+        max-height: 95vh;
+    }
+
+    .security-modal-header {
+        padding: 24px;
+    }
+
+    .security-modal-body {
+        padding: 24px;
+    }
+
+    .security-modal-footer {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .security-modal-footer .btn {
+        width: 100%;
+    }
+
+    .security-form-label {
+        font-size: 12px;
+    }
+
+    .security-form-input {
+        padding: 10px 36px 10px 12px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .security-modal-header {
+        padding: 16px;
+    }
+
+    .security-modal-body {
+        padding: 16px;
+    }
+
+    .security-modal-title {
+        font-size: 18px;
+    }
+
+    .security-form-group {
+        margin-bottom: 16px;
+    }
+
+    .security-requirements {
+        padding: 12px;
+    }
+}

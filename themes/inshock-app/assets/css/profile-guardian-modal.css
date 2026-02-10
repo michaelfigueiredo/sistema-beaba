@@ -1,0 +1,338 @@
+/* =====================================================
+   GUARDIAN MODAL STYLES - Profile Guardian Edit
+   ===================================================== */
+
+/* Modal Overlay */
+.guardian-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.guardian-modal-overlay.active {
+    display: flex;
+}
+
+/* Modal Container - Light Mode (Default) */
+.guardian-modal {
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: slideUp 0.3s ease-in-out;
+    border: 1px solid #e0e0e0;
+}
+
+/* Modal Container - Dark Mode */
+html[data-theme="dark"] .guardian-modal {
+    background-color: #2a2a2a;
+    border-color: #3a3a3a;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* Modal Header - Light Mode */
+.guardian-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 32px;
+    border-bottom: 1px solid #e0e0e0;
+    background: linear-gradient(135deg, rgba(0, 150, 180, 0.08), rgba(242, 101, 34, 0.04));
+}
+
+/* Modal Header - Dark Mode */
+html[data-theme="dark"] .guardian-modal-header {
+    border-bottom-color: #3a3a3a;
+    background: linear-gradient(135deg, rgba(0, 150, 180, 0.1), rgba(242, 101, 34, 0.05));
+}
+
+/* Modal Title - Light Mode */
+.guardian-modal-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Modal Title - Dark Mode */
+html[data-theme="dark"] .guardian-modal-title {
+    color: #ffffff;
+}
+
+.guardian-modal-title i {
+    color: #0096B4;
+}
+
+/* Modal Close Button - Light Mode */
+.guardian-modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #909090;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 0;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+}
+
+/* Modal Close Button - Dark Mode */
+html[data-theme="dark"] .guardian-modal-close {
+    color: #b0b0b0;
+}
+
+.guardian-modal-close:hover {
+    background-color: rgba(0, 150, 180, 0.2);
+    color: #0096B4;
+    transform: rotate(90deg);
+}
+
+/* Modal Body */
+.guardian-modal-body {
+    padding: 32px;
+}
+
+/* Form Group */
+.guardian-form-group {
+    margin-bottom: 24px;
+}
+
+.guardian-form-group:last-of-type {
+    margin-bottom: 32px;
+}
+
+/* Form Label - Light Mode */
+.guardian-form-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Form Label - Dark Mode */
+html[data-theme="dark"] .guardian-form-label {
+    color: #ffffff;
+}
+
+/* Form Input - Light Mode */
+.guardian-form-input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    background-color: #f5f5f5;
+    color: #1a1a1a;
+    font-size: 14px;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+/* Form Input - Dark Mode */
+html[data-theme="dark"] .guardian-form-input {
+    border-color: #4a4a4a;
+    background-color: #1a1a1a;
+    color: #ffffff;
+}
+
+.guardian-form-input:focus {
+    outline: none;
+    border-color: #0096B4;
+    box-shadow: 0 0 0 3px rgba(0, 150, 180, 0.1);
+}
+
+/* Form Input Placeholder - Light Mode */
+.guardian-form-input::placeholder {
+    color: #b0b0b0;
+}
+
+/* Form Input Placeholder - Dark Mode */
+html[data-theme="dark"] .guardian-form-input::placeholder {
+    color: #909090;
+}
+
+/* Form Help Text - Light Mode */
+.guardian-form-help {
+    display: block;
+    font-size: 12px;
+    color: #909090;
+    margin-top: 6px;
+}
+
+/* Form Help Text - Dark Mode */
+html[data-theme="dark"] .guardian-form-help {
+    color: #909090;
+}
+
+.guardian-form-help.error {
+    color: #ff6b6b;
+}
+
+.guardian-form-help.success {
+    color: #10B981;
+}
+
+/* Modal Footer - Light Mode */
+.guardian-modal-footer {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: flex-end;
+    padding-top: 24px;
+    border-top: 1px solid #e0e0e0;
+}
+
+/* Modal Footer - Dark Mode */
+html[data-theme="dark"] .guardian-modal-footer {
+    border-top-color: #3a3a3a;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Button Styles */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+.btn-lg {
+    padding: 12px 24px;
+    font-size: 14px;
+}
+
+/* Primary Button */
+.btn-primary {
+    background-color: #0096B4;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: #007a8f;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0, 150, 180, 0.3);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Secondary Button - Light Mode */
+.btn-secondary {
+    background-color: #e0e0e0;
+    color: #1a1a1a;
+}
+
+.btn-secondary:hover {
+    background-color: #d0d0d0;
+}
+
+/* Secondary Button - Dark Mode */
+html[data-theme="dark"] .btn-secondary {
+    background-color: #4a4a4a;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .btn-secondary:hover {
+    background-color: #5a5a5a;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .guardian-modal {
+        width: 95%;
+        max-height: 95vh;
+    }
+
+    .guardian-modal-header {
+        padding: 24px;
+    }
+
+    .guardian-modal-body {
+        padding: 24px;
+    }
+
+    .guardian-modal-footer {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .guardian-modal-footer .btn {
+        width: 100%;
+    }
+
+    .guardian-form-label {
+        font-size: 12px;
+    }
+
+    .guardian-form-input {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .guardian-modal-header {
+        padding: 16px;
+    }
+
+    .guardian-modal-body {
+        padding: 16px;
+    }
+
+    .guardian-modal-title {
+        font-size: 18px;
+    }
+
+    .guardian-form-group {
+        margin-bottom: 16px;
+    }
+}

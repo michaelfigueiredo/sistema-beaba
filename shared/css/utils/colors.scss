@@ -1,0 +1,125 @@
+/* COLORS */
+.primary {
+    color: var(--color-primary);
+}
+
+a.primary {
+    &:hover {
+        color: var(--hover-color-white) !important;
+    }
+}
+
+.secondary {
+    color: var(--color-secondary) !important;
+}
+
+a.secondary {
+    &:hover {
+        color: var(--hover-color-secondary) !important;
+    }
+}
+
+.white {
+    color: var(--color-white) !important;
+}
+
+a.white {
+    &:hover {
+        color: var(--hover-color-white);
+    }
+}
+
+.success {
+    color: var(--color-success) !important;
+}
+
+a.success {
+    &:hover {
+        color: var(--hover-color-success);
+    }
+}
+
+.danger {
+    color: var(--color-danger) !important;
+}
+
+a.danger {
+    &:hover {
+        color: var(--hover-color-danger);
+    }
+}
+
+.warning {
+    color: var(--color-warning) !important;
+}
+
+a.warning {
+    &:hover {
+        color: var(--hover-color-warning);
+    }
+}
+
+.dark {
+    color: var(--color-dark) !important;
+}
+
+a.dark {
+    &:hover {
+        color: var(--hover-color-dark);
+    }
+}
+
+.light {
+    color: var(--color-light);
+}
+
+a.light {
+    &:hover {
+        color: var(--hover-color-light) !important;
+    }
+}
+
+
+
+.clear {
+    color: var(--color-clear);
+}
+
+a.clear {
+    &:hover {
+        color: var(--hover-color-clear) !important;
+    }
+}
+
+
+
+.gray {
+    color: var(--color-gray);
+}
+
+a.gray {
+    &:hover {
+        color: var(--hover-color-gray);
+    }
+}
+
+.black {
+    color: var(--color-black) !important;
+}
+
+a.black {
+    &:hover {
+        color: var(--color-black);
+    }
+}
+
+
+.active-sidebar {
+    color: var(--color-light) !important;
+}
+
+a.active-sidebar {
+    &:hover {
+        color: var(--hover-color-light);
+    }
+}

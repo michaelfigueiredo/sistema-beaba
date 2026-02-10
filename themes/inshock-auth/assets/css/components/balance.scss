@@ -1,0 +1,29 @@
+.balance {
+    border-bottom: 1px dotted var(--color-gray);
+}
+
+.balance__description {}
+
+.balance__positive {}
+
+.balance__negative {}
+
+.balance__invoicelink {
+    font-size: .8em;
+
+    i {
+        margin-left: .4em;
+    }
+}
+
+.balance__price {
+    padding-bottom: 1em;
+
+    i {
+        cursor: pointer;
+    }
+}
+
+.balance__pricetitle {
+    font-size: 1.2em;
+}

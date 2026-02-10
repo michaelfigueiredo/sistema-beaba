@@ -1,0 +1,115 @@
+.widget {
+    display: block;
+    width: 100%;
+    height: auto;
+    background-color: var(--color-white);
+    padding: 2em;
+    margin-bottom: 2em;
+    box-sizing: border-box !important;
+}
+
+.widget__title {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: .6em 0 1.2em 0;
+    font-size: 1.2em;
+
+    h3,
+    h2 {
+        padding: 0;
+        margin: 0;
+    }
+
+    i {
+        margin-right: .8em;
+    }
+}
+
+
+.widget__subtitle {
+    font-size: .9em;
+
+    h3,
+    h2 {
+        padding: 0;
+        margin: 0;
+    }
+
+    i {
+        margin-right: .8em;
+    }
+}
+
+
+.widget__balance {
+    article {
+        width: 48%;
+    }
+}
+
+.widget__shortcuts {
+    padding: 0 1em;
+    margin: 0;
+
+    li {
+        width: 48%;
+
+        i {
+            margin-right: .6em;
+        }
+    }
+}
+
+.widget__contentmaisdespesas {
+    display: block;
+    width: 100%;
+    background-color: var(--color-danger);
+    padding: .6em;
+    bottom: 0;
+
+    a {
+        color: var(--color-white);
+
+        &:hover {
+            color: var(--color-light);
+        }
+    }
+
+}
+
+.widget__contentmaisreceitas {
+    display: block;
+    width: 100%;
+    background-color: var(--color-success);
+    padding: .6em;
+    bottom: 0;
+
+    a {
+        color: var(--color-white);
+
+        &:hover {
+            color: var(--color-light);
+        }
+    }
+}
+
+.widget__thumb {
+    max-width: 120px;
+}
+
+.widget__vermais {
+    display: block;
+    width: 100%;
+    background-color: var(--color-blue);
+    padding: .6em;
+    bottom: 0;
+
+    a {
+        color: var(--color-white);
+
+        &:hover {
+            color: var(--color-light);
+        }
+    }
+}

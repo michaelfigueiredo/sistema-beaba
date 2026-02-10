@@ -1,0 +1,125 @@
+.btn {
+    border: 0;
+    transition: .2s background-color;
+    text-transform: uppercase !important;
+    font-weight: 800;
+    font-size: .8em;
+    padding: .8em 1.4em !important;
+    border-radius: 0 !important;
+}
+
+.btn-small {
+    padding: .4em 1.2em !important;
+    font-size: .7em !important;
+}
+
+
+.btn-large {
+    padding: 1em 1.5em !important;
+    font-size: .8em !important;
+    width: 100%;
+    max-width: 218px;
+}
+
+.btn-off {
+    background-color: var(--color-gray) !important;
+    color: var(--color-gray) !important;
+
+    cursor: default;
+    pointer-events: none;
+}
+
+.btn-link {
+    padding: 0 !important;
+}
+
+.btn-primary {
+    background-color: var(--color-primary) !important;
+    color: var(--color-white) !important;
+
+    &:hover {
+        background-color: var(--hover-color-primary);
+        color: var(--color-white);
+    }
+}
+
+.btn-secondary {
+    background-color: var(--color-secondary);
+    color: var(--color-white);
+
+    &:hover {
+        background-color: var(--hover-color-secondary);
+        color: var(--color-white);
+    }
+}
+
+.btn-white {
+    background-color: var(--color-white);
+    color: var(--color-secondary);
+    border: 1px solid var(--hover-color-white);
+
+    &:hover {
+        background-color: var(--hover-color-white);
+    }
+}
+
+
+.btn-success {
+    background-color: var(--color-success);
+    color: var(--color-white);
+
+    &:hover {
+        background-color: var(--hover-color-success);
+        color: var(--color-white);
+    }
+}
+
+.btn-warning {
+    background-color: var(--color-warning);
+    color: var(--color-dark);
+
+    &:hover {
+        background-color: var(--hover-color-warning);
+        color: var(--color-dark);
+    }
+}
+
+.btn-danger {
+    background-color: var(--color-danger);
+    color: var(--color-white);
+
+    &:hover {
+        background-color: var(--hover-color-danger);
+        color: var(--color-white);
+    }
+}
+
+.btn-gray {
+    background-color: var(--color-gray);
+    color: var(--color-white);
+
+    &:hover {
+        background-color: var(--hover-color-gray);
+        color: var(--color-white);
+    }
+}
+
+.btn-light {
+    background-color: var(--color-light);
+    color: var(--color-dark);
+
+    &:hover {
+        background-color: var(--hover-color-light);
+        color: var(--color-dark);
+    }
+}
+
+.btn-google {
+    background-color: var(--color-google);
+    color: var(--color-white);
+
+    &:hover {
+        background-color: var(--hover-color-google);
+        color: var(--color-white);
+    }
+}

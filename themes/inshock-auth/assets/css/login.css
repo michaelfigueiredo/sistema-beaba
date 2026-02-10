@@ -1,0 +1,463 @@
+/* ============================================
+   LOGIN PAGE
+   Prefixo: auth-login-
+   Design System: Tokens CSS + Dark Mode
+   ============================================ */
+
+/* ============================================
+   VARIÁVEIS CUSTOMIZADAS
+   ============================================ */
+:root {
+    /* Espaçamento */
+    --auth-login-space-6: 1.5rem;
+    --auth-login-space-8: 2rem;
+    --auth-login-space-12: 3rem;
+    --auth-login-radius: 16px;
+    --auth-login-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Brand Colors */
+    --brand-orange: #F26522;
+    --brand-orange-vibrant: #FF6633;
+    --brand-orange-deep: #D44D0E;
+    --brand-orange-light: #FFF4ED;
+
+    /* Feedback Colors */
+    --success-color: #10B981;
+    --error-color: #EF4444;
+    --warning-color: #F59E0B;
+    --info-color: #3B82F6;
+}
+
+html[data-theme="dark"] {
+    --auth-login-bg-primary: #1a1a1a;
+    --auth-login-bg-card: #2a2a2a;
+    --auth-login-bg-input: #333333;
+    --auth-login-text-primary: #ffffff;
+    --auth-login-text-secondary: #b0b0b0;
+    --auth-login-border: #3a3a3a;
+    --auth-login-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+html[data-theme="light"],
+html:not([data-theme]) {
+    --auth-login-bg-primary: #f5f5f5;
+    --auth-login-bg-card: #ffffff;
+    --auth-login-bg-input: #f9f9f9;
+    --auth-login-text-primary: #1a1a1a;
+    --auth-login-text-secondary: #666666;
+    --auth-login-border: #e0e0e0;
+    --auth-login-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* ============================================
+   RESET E BASE
+   ============================================ */
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    background-color: var(--auth-login-bg-primary);
+    color: var(--auth-login-text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    transition: var(--auth-login-transition);
+    margin: 0;
+    padding: 0;
+}
+
+/* ============================================
+   CONTAINER PRINCIPAL
+   ============================================ */
+.auth-login-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: var(--auth-login-space-8);
+    background: linear-gradient(135deg, var(--auth-login-bg-primary) 0%, var(--auth-login-bg-primary) 100%);
+}
+
+/* ============================================
+   CARD PRINCIPAL
+   ============================================ */
+.auth-login-card {
+    width: 100%;
+    max-width: 420px;
+    background-color: var(--auth-login-bg-card);
+    border-radius: var(--auth-login-radius);
+    padding: var(--auth-login-space-12);
+    box-shadow: var(--auth-login-shadow);
+    border: 1px solid var(--auth-login-border);
+    animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   LOGO
+   ============================================ */
+.auth-login-logo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: var(--auth-login-space-12);
+}
+
+.auth-login-logo img {
+    max-width: 160px;
+    height: auto;
+    display: block;
+}
+
+/* ============================================
+   TÍTULO
+   ============================================ */
+.auth-login-title {
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--auth-login-text-primary);
+    margin: 0 0 var(--auth-login-space-8) 0;
+    line-height: 1.2;
+}
+
+.auth-login-subtitle {
+    font-size: 14px;
+    text-align: center;
+    color: var(--auth-login-text-secondary);
+    margin: 0 0 var(--auth-login-space-12) 0;
+}
+
+/* ============================================
+   FORMULÁRIO
+   ============================================ */
+.auth-login-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--auth-login-space-6);
+}
+
+/* ============================================
+   CAMPOS DE ENTRADA
+   ============================================ */
+.auth-login-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.auth-login-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--auth-login-text-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.auth-login-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background-color: var(--auth-login-bg-input);
+    border: 2px solid var(--auth-login-border);
+    border-radius: 12px;
+    transition: var(--auth-login-transition);
+}
+
+.auth-login-input-wrapper:focus-within {
+    border-color: var(--brand-orange-deep);
+    box-shadow: 0 0 0 4px rgba(212, 77, 14, 0.15);
+    background-color: var(--auth-login-bg-input);
+}
+
+.auth-login-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 12px 14px;
+    color: var(--auth-login-text-primary);
+    font-size: 16px;
+    width: 100%;
+}
+
+.auth-login-input::placeholder {
+    color: var(--auth-login-text-secondary);
+    opacity: 0.7;
+}
+
+.auth-login-input-icon {
+    padding: 0 14px;
+    color: var(--auth-login-text-secondary);
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+    transition: color 0.3s ease;
+}
+
+.auth-login-input:not(:placeholder-shown) ~ .auth-login-input-icon {
+    color: var(--brand-orange-deep);
+}
+
+.auth-login-input:focus {
+    background-color: transparent;
+}
+
+/* ============================================
+   BOTÃO SUBMIT
+   ============================================ */
+.auth-login-submit {
+    padding: 14px 24px;
+    margin-top: var(--auth-login-space-6);
+    background: linear-gradient(135deg, var(--brand-orange-deep) 0%, var(--brand-orange) 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: var(--auth-login-transition);
+    box-shadow: 0 4px 16px rgba(212, 77, 14, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-login-submit::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.auth-login-submit:hover:not(:disabled)::before {
+    left: 100%;
+}
+
+.auth-login-submit:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(212, 77, 14, 0.5);
+    background: linear-gradient(135deg, #c23a0a 0%, var(--brand-orange-deep) 100%);
+}
+
+.auth-login-submit:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(212, 77, 14, 0.4);
+}
+
+.auth-login-submit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.auth-login-submit:focus-visible {
+    outline: 3px solid var(--brand-orange);
+    outline-offset: 2px;
+}
+
+.auth-login-submit.loading {
+    pointer-events: none;
+    opacity: 0.9;
+}
+
+/* ============================================
+   LINK DE RECUPERAÇÃO
+   ============================================ */
+.auth-login-footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--auth-login-space-6);
+    margin-top: var(--auth-login-space-12);
+    text-align: center;
+}
+
+.auth-login-forgot {
+    color: var(--brand-orange-deep);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: var(--auth-login-transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.auth-login-forgot:hover {
+    background-color: var(--brand-orange-light);
+    color: var(--brand-orange-deep);
+    text-decoration: none;
+}
+
+.auth-login-forgot:focus-visible {
+    outline: 2px solid var(--brand-orange-deep);
+    outline-offset: 2px;
+}
+
+/* ============================================
+   MENSAGENS
+   ============================================ */
+.auth-login-message {
+    margin-bottom: var(--auth-login-space-8);
+}
+
+.message {
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    border-left: 4px solid;
+}
+
+.message.success {
+    background-color: rgba(16, 185, 129, 0.15);
+    border-color: var(--success-color);
+    color: #047857;
+}
+
+html[data-theme="dark"] .message.success {
+    background-color: rgba(16, 185, 129, 0.2);
+    color: #86efac;
+}
+
+.message.error {
+    background-color: rgba(239, 68, 68, 0.15);
+    border-color: var(--error-color);
+    color: #7f1d1d;
+}
+
+html[data-theme="dark"] .message.error {
+    background-color: rgba(239, 68, 68, 0.2);
+    color: #fca5a5;
+}
+
+.message.warning {
+    background-color: rgba(251, 191, 36, 0.15);
+    border-color: var(--warning-color);
+    color: #92400e;
+}
+
+html[data-theme="dark"] .message.warning {
+    background-color: rgba(251, 191, 36, 0.2);
+    color: #fde047;
+}
+
+/* ============================================
+   ACESSIBILIDADE
+   ============================================ */
+.auth-login-input:focus {
+    outline: none;
+}
+
+.auth-login-submit:focus-visible {
+    outline: 2px solid var(--brand-orange);
+    outline-offset: 2px;
+}
+
+/* ============================================
+   RESPONSIVIDADE
+   ============================================ */
+@media (max-width: 768px) {
+    .auth-login-container {
+        padding: var(--auth-login-space-6);
+    }
+
+    .auth-login-card {
+        padding: var(--auth-login-space-8);
+        max-width: 100%;
+    }
+
+    .auth-login-title {
+        font-size: 24px;
+    }
+
+    .auth-login-logo img {
+        max-width: 120px;
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --auth-login-space-6: 1rem;
+        --auth-login-space-8: 1.5rem;
+        --auth-login-space-12: 2rem;
+    }
+
+    .auth-login-card {
+        padding: var(--auth-login-space-8);
+        border-radius: 12px;
+    }
+
+    .auth-login-title {
+        font-size: 22px;
+    }
+
+    .auth-login-submit,
+    .auth-login-input-wrapper {
+        border-radius: 10px;
+    }
+}
+
+/* ============================================
+   ESTADOS DE CARREGAMENTO
+   ============================================ */
+.auth-login-submit.loading::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-left: 8px;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ============================================
+   UTILITÁRIOS
+   ============================================ */
+.auth-login-hidden {
+    display: none !important;
+}
+
+.auth-login-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}

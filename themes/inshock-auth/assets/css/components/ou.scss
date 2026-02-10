@@ -1,0 +1,41 @@
+.ou {}
+
+.ou__content {}
+
+.ou__list {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    list-style: none;
+
+    p {
+        margin: 0;
+        padding: 0;
+    }
+}
+
+.ou__item {
+    width: 10%;
+
+    &:first-child {
+        width: 45%;
+    }
+
+    &:last-child {
+        width: 45%;
+    }
+}
+
+.ou__line {
+    box-sizing: border-box;
+    margin: .5em 5%;
+    height: 1px;
+    background-color: var(--color-dark);
+}
+
+.ou__text {
+    font-weight: 700;
+    font-size: 1em;
+    text-align: center;
+    color: var(--color-secondary);
+}

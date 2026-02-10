@@ -1,0 +1,18 @@
+.lgpd {
+    position: fixed;
+    width: 30%;
+    height: 100vh;
+    top: 0;
+    right: 0;
+    z-index: var(--index-modal);
+    background-color: var(--color-blue);
+    box-shadow: -5px 0 10px var(--shadow);
+    padding: 2rem;
+    color: var(--color-white);
+    font-size: var(--font-large);
+}
+
+.lgpd_logotype {
+    width: 60px;
+    height: auto;
+}

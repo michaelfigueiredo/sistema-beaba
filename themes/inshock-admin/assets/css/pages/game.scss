@@ -1,0 +1,165 @@
+// ========================================
+// GAME BEABÁ INVEST - ADMIN STYLES
+// ========================================
+
+// Tabs de navegação
+.nav-tabs {
+    border-bottom: 2px solid #dee2e6;
+
+    .nav-link {
+        color: #6c757d;
+        border: none;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -2px;
+        transition: all 0.2s ease;
+
+        &:hover {
+            color: #007bff;
+            border-bottom-color: #007bff;
+        }
+
+        &.active {
+            color: #007bff;
+            font-weight: 500;
+            border-bottom-color: #007bff;
+            background-color: transparent;
+        }
+    }
+}
+
+// Badge de tipos de ativos
+.badge {
+    font-weight: 500;
+    padding: 0.4em 0.8em;
+}
+
+// Ícones de emoji na tabela
+.table td {
+    vertical-align: middle;
+}
+
+// Estrelas de risco
+.risk-stars {
+    display: inline-flex;
+    gap: 2px;
+}
+
+// Cards estatísticos do histórico
+.card {
+    border-radius: 8px;
+
+    &.bg-primary,
+    &.bg-success,
+    &.bg-info,
+    &.bg-warning {
+        .card-body {
+            h3 {
+                font-size: 2rem;
+                font-weight: 700;
+                margin-bottom: 0.5rem;
+            }
+
+            p {
+                font-size: 0.875rem;
+            }
+        }
+    }
+}
+
+// Formulário de filtros
+#filterForm {
+    .form-group {
+        margin-bottom: 0;
+    }
+}
+
+// Modal de edição
+.modal {
+    .modal-header {
+        border-top-left-radius: 0.3rem;
+        border-top-right-radius: 0.3rem;
+    }
+
+    .modal-footer {
+        border-top: 1px solid #dee2e6;
+    }
+}
+
+// Alertas informativos
+.alert-info {
+    background-color: #e7f3ff;
+    border-color: #b6d4fe;
+    color: #084298;
+
+    strong {
+        color: #052c65;
+    }
+}
+
+// Tabela de histórico
+#historyTable {
+    .text-success {
+        font-weight: 500;
+    }
+
+    .text-danger {
+        font-weight: 500;
+    }
+}
+
+// Código inline
+code {
+    background-color: #f8f9fa;
+    padding: 0.2em 0.4em;
+    border-radius: 4px;
+    font-size: 0.875em;
+    color: #e83e8c;
+}
+
+// Seção de ações da tabela
+.section-right {
+    white-space: nowrap;
+
+    a {
+        cursor: pointer;
+        color: #6c757d;
+        transition: color 0.2s ease;
+
+        &:hover {
+            color: #007bff;
+        }
+
+        &.delete-asset:hover,
+        &.delete-fund:hover {
+            color: #dc3545;
+        }
+    }
+
+    .material-icons {
+        font-size: 20px;
+        vertical-align: middle;
+    }
+}
+
+// Responsividade
+@media (max-width: 768px) {
+    .nav-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+
+        .nav-item {
+            flex-shrink: 0;
+        }
+    }
+
+    .card.bg-primary,
+    .card.bg-success,
+    .card.bg-info,
+    .card.bg-warning {
+        margin-bottom: 1rem;
+
+        .card-body h3 {
+            font-size: 1.5rem;
+        }
+    }
+}

@@ -1,0 +1,60 @@
+/*APP MODAL*/
+.app_modal {
+    position: fixed;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    padding: var(--area-box) 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: var(--index-modal);
+    display: none;
+    overflow-y: auto;
+}
+
+.app_modal .message {
+    text-align: center;
+    margin-bottom: var(--area-normal);
+}
+
+.app_modal_box {
+    position: absolute;
+    display: none;
+    margin: auto;
+    width: 500px;
+    max-width: 50%;
+    height: 100vh;
+    padding: 2em;
+    background: var(--color-light);
+    top: 0;
+    right: 0;
+
+    h3 {
+        font-size: 1.6em;
+    }
+}
+
+.app_modal_box .title {
+    font-size: var(--font-large);
+    font-weight: var(--weight-light);
+    color: var(--color-default);
+    margin-bottom: var(--area-normal);
+    padding-bottom: var(--area-normal);
+    border-bottom: 1px solid #EEEEEE;
+}
+
+.app_modal_box p {
+    margin: 0 0 15px 0;
+}
+
+.app_modal_radio {}
+
+.app_modal_radio_itens {
+    background-color: var(--color-white);
+    border-radius: .25em;
+    border: 1px solid #ced4da;
+
+    label {
+        margin: 0 !important;
+    }
+}

@@ -1,0 +1,113 @@
+/* ============================================
+   12. RODAPÉ (Footer)
+   ============================================ */
+.dashboard-footer {
+    background-color: #3a3a3a;
+    padding: var(--space-16) var(--space-8);
+    color: var(--white);
+    margin-top: var(--space-16);
+}
+
+.dashboard-footer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: var(--space-12);
+}
+
+.dashboard-footer-brand {
+    margin-bottom: var(--space-4);
+}
+
+.dashboard-footer-logo {
+    height: 40px;
+    margin-bottom: var(--space-4);
+}
+
+.dashboard-footer-tagline {
+    font-size: var(--text-md);
+    color: var(--white);
+    line-height: var(--leading-relaxed);
+}
+
+.dashboard-footer-section-title {
+    font-size: var(--text-xl);
+    font-weight: var(--font-black);
+    margin-bottom: var(--space-4);
+    color: var(--white);
+}
+
+.dashboard-footer-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.dashboard-footer-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--white);
+    text-decoration: none;
+    margin-bottom: var(--space-3);
+    transition: var(--transition-base);
+    font-weight: var(--font-bold);
+}
+
+.dashboard-footer-link:hover {
+    color: var(--white);
+    transform: translateX(4px);
+}
+
+.dashboard-footer-link:focus-visible {
+    outline: 2px solid var(--brand-cyan);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.dashboard-footer-bottom {
+    max-width: 1400px;
+    margin: 0 auto;
+    margin-top: var(--space-12);
+    padding-top: var(--space-6);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    font-size: var(--text-sm);
+    color: var(--gray-200);
+}
+
+/* ============================================
+   DARK MODE
+   ============================================ */
+
+html[data-theme="dark"] .dashboard-footer {
+    background-color: #1a1a1a;
+    border-top: 1px solid #2a2a2a;
+}
+
+html[data-theme="dark"] .dashboard-footer-tagline {
+    color: #999;
+}
+
+html[data-theme="dark"] .dashboard-footer-section-title {
+    color: var(--gray-500);
+}
+
+html[data-theme="dark"] .dashboard-footer-link {
+    color: var(--gray-500);
+}
+
+html[data-theme="dark"] .dashboard-footer-link:hover {
+    color: var(--white);
+}
+
+html[data-theme="dark"] .dashboard-footer-link:focus-visible {
+    outline-color: var(--gray-500);
+}
+
+html[data-theme="dark"] .dashboard-footer-bottom {
+    border-top-color: rgba(255, 255, 255, 0.1);
+    color: #666;
+}

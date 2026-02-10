@@ -1,0 +1,471 @@
+/* ============================================
+   FINANCIAL EDUCATION PAGE - DESIGN SYSTEM ALIGNED
+   Prefixo: financial-education-
+   ============================================ */
+
+/* ============================================
+   BREADCRUMB NAVIGATION
+   ============================================ */
+
+.financial-education-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-8) var(--space-6) var(--space-8);
+    margin: 0 auto var(--space-8) auto;
+    max-width: 1200px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--bg-secondary);
+}
+
+.financial-education-breadcrumb a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--brand-orange);
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition-base);
+}
+
+.financial-education-breadcrumb a:hover {
+    color: var(--brand-orange-deep);
+    text-decoration: underline;
+}
+
+.financial-education-breadcrumb-icon {
+    width: 18px;
+    height: 18px;
+    display: inline-block;
+}
+
+.financial-education-breadcrumb-separator {
+    color: var(--text-secondary);
+    margin: 0 var(--space-1);
+}
+
+.financial-education-breadcrumb-current {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* Dark Mode - Breadcrumb */
+html[data-theme="dark"] .financial-education-breadcrumb {
+    color: #b0b0b0;
+    border-bottom-color: #3a3a3a;
+}
+
+html[data-theme="dark"] .financial-education-breadcrumb a {
+    color: var(--brand-orange);
+}
+
+html[data-theme="dark"] .financial-education-breadcrumb a:hover {
+    color: #ff8c42;
+}
+
+html[data-theme="dark"] .financial-education-breadcrumb-separator {
+    color: #b0b0b0;
+}
+
+html[data-theme="dark"] .financial-education-breadcrumb-current {
+    color: var(--white);
+}
+
+/* Responsive - Breadcrumb */
+@media (max-width: 768px) {
+    .financial-education-breadcrumb {
+        padding: var(--space-3) var(--space-5) var(--space-4) var(--space-5);
+        margin: 0 auto var(--space-6) auto;
+        font-size: 0.8rem;
+        gap: var(--space-1);
+        flex-wrap: wrap;
+    }
+
+    .financial-education-breadcrumb a {
+        gap: var(--space-1);
+    }
+
+    .financial-education-breadcrumb-icon {
+        width: 14px;
+        height: 14px;
+    }
+}
+
+/* Hero Section */
+.financial-education-hero {
+    padding-top: var(--space-16);
+    padding-bottom: var(--space-12);
+    text-align: center;
+}
+
+.financial-education-hero-label {
+    font-size: var(--text-xs);
+    font-weight: var(--font-bold);
+    text-transform: uppercase;
+    color: var(--brand-orange);
+    margin-bottom: var(--space-3);
+    letter-spacing: 0.5px;
+}
+
+.financial-education-hero-title {
+    font-size: var(--text-5xl);
+    font-weight: var(--font-black);
+    color: var(--beaba-charcoal);
+    margin-bottom: var(--space-4);
+    line-height: var(--leading-tight);
+}
+
+.financial-education-hero-subtitle {
+    font-size: var(--text-xl);
+    color: var(--gray-600);
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: var(--leading-relaxed);
+}
+
+/* Definition Section */
+.financial-education-definition {
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-8);
+}
+
+.financial-education-definition-card {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    background-color: var(--bg-card-white);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+}
+
+.financial-education-definition-text {
+    font-size: var(--text-lg);
+    color: var(--gray-600);
+    line-height: var(--leading-relaxed);
+}
+
+.financial-education-highlight {
+    color: var(--brand-orange);
+    font-weight: var(--font-bold);
+}
+
+/* Pillars Section */
+.financial-education-pillars {
+    padding-top: var(--space-16);
+    padding-bottom: var(--space-16);
+}
+
+.financial-education-section-title {
+    font-size: var(--text-4xl);
+    font-weight: var(--font-black);
+    color: var(--brand-orange);
+    text-align: center;
+    margin-bottom: var(--space-12);
+    line-height: var(--leading-tight);
+}
+
+.financial-education-pillar-card {
+    text-align: center;
+    transition: var(--transition-all);
+    background-color: var(--bg-card-white);
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+}
+
+.financial-education-pillar-card:hover {
+    transform: translateY(-8px);
+}
+
+.financial-education-pillar-icon {
+    width: 80px;
+    height: 80px;
+    background-color: var(--brand-cyan-light);
+    border-radius: var(--radius-2xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--space-6);
+    font-size: 36px;
+    color: var(--brand-cyan);
+}
+
+.financial-education-pillar-title {
+    font-size: var(--text-xl);
+    font-weight: var(--font-black);
+    color: var(--beaba-charcoal);
+    margin-bottom: var(--space-4);
+    line-height: var(--leading-snug);
+}
+
+.financial-education-pillar-description {
+    font-size: var(--text-sm);
+    color: var(--gray-600);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-4);
+}
+
+.financial-education-pillar-example {
+    font-size: var(--text-sm);
+    color: var(--brand-orange);
+    padding: var(--space-3);
+    background-color: var(--brand-orange-light);
+    border-radius: var(--radius-lg);
+    line-height: var(--leading-relaxed);
+}
+
+.financial-education-pillar-example strong {
+    font-weight: var(--font-bold);
+}
+
+/* Two Columns Section */
+.financial-education-two-columns {
+    padding-top: var(--space-16);
+    padding-bottom: var(--space-16);
+}
+
+.financial-education-column {
+    background-color: var(--bg-card-white);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+}
+
+.financial-education-column-title {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-black);
+    color: var(--brand-orange);
+    margin-bottom: var(--space-8);
+    line-height: var(--leading-snug);
+}
+
+/* Tips List */
+.financial-education-tips-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+.financial-education-tip-item {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-start;
+}
+
+.financial-education-tip-number {
+    font-size: var(--text-base);
+    font-weight: var(--font-black);
+    color: var(--beaba-charcoal);
+    flex-shrink: 0;
+    line-height: var(--leading-normal);
+}
+
+.financial-education-tip-content {
+    font-size: var(--text-sm);
+    color: var(--gray-600);
+    line-height: var(--leading-relaxed);
+}
+
+.financial-education-tip-content strong {
+    font-weight: var(--font-bold);
+    color: var(--beaba-charcoal);
+}
+
+/* Glossary List */
+.financial-education-glossary-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.financial-education-glossary-item {
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.financial-education-glossary-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.financial-education-glossary-term {
+    font-size: var(--text-base);
+    font-weight: var(--font-black);
+    color: var(--brand-cyan);
+    margin-bottom: var(--space-2);
+    line-height: var(--leading-normal);
+}
+
+.financial-education-glossary-definition {
+    font-size: var(--text-sm);
+    color: var(--gray-600);
+    line-height: var(--leading-relaxed);
+}
+
+/* CTA Section */
+.financial-education-cta {
+    padding-top: var(--space-16);
+    padding-bottom: var(--space-16);
+}
+
+.financial-education-cta-card {
+    background: linear-gradient(135deg, var(--brand-orange) 0%, var(--brand-orange-vibrant) 100%);
+    border-radius: var(--radius-card);
+    padding: var(--space-16) var(--space-8);
+    text-align: center;
+    box-shadow: var(--shadow-vibrant-orange);
+}
+
+.financial-education-cta-title {
+    font-size: var(--text-4xl);
+    font-weight: var(--font-black);
+    color: var(--white);
+    margin-bottom: var(--space-4);
+    line-height: var(--leading-tight);
+}
+
+.financial-education-cta-subtitle {
+    font-size: var(--text-lg);
+    color: var(--white);
+    margin-bottom: var(--space-8);
+    line-height: var(--leading-relaxed);
+}
+
+/* ============================================
+   DARK MODE SUPPORT
+   ============================================ */
+
+/* Hero Section */
+html[data-theme="dark"] .financial-education-hero {
+    background-color: #1a1a1a;
+}
+
+html[data-theme="dark"] .financial-education-hero-label {
+    color: var(--brand-orange);
+}
+
+html[data-theme="dark"] .financial-education-hero-title {
+    color: var(--white);
+}
+
+html[data-theme="dark"] .financial-education-hero-subtitle {
+    color: #b0b0b0;
+}
+
+/* Definition Section */
+html[data-theme="dark"] .financial-education-definition-card {
+    background-color: #2a2a2a;
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+}
+
+html[data-theme="dark"] .financial-education-definition-text {
+    color: #b0b0b0;
+}
+
+html[data-theme="dark"] .financial-education-highlight {
+    color: var(--brand-orange);
+}
+
+/* Pillars Section */
+html[data-theme="dark"] .financial-education-section-title {
+    color: var(--brand-orange);
+}
+
+html[data-theme="dark"] .financial-education-pillar-card {
+    background-color: #2a2a2a;
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+}
+
+html[data-theme="dark"] .financial-education-pillar-icon {
+    background-color: rgba(0, 150, 180, 0.15);
+    color: var(--brand-cyan);
+}
+
+html[data-theme="dark"] .financial-education-pillar-title {
+    color: var(--white);
+}
+
+html[data-theme="dark"] .financial-education-pillar-description {
+    color: #b0b0b0;
+}
+
+html[data-theme="dark"] .financial-education-pillar-example {
+    background-color: rgba(242, 101, 34, 0.15);
+    color: var(--brand-orange);
+    border-color: var(--brand-orange);
+}
+
+html[data-theme="dark"] .financial-education-pillar-example strong {
+    color: var(--brand-orange);
+}
+
+/* Two Columns Section */
+html[data-theme="dark"] .financial-education-column {
+    background-color: #2a2a2a;
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+}
+
+html[data-theme="dark"] .financial-education-column-title {
+    color: var(--brand-orange);
+}
+
+/* Tips */
+html[data-theme="dark"] .financial-education-tip-number {
+    color: var(--brand-orange);
+}
+
+html[data-theme="dark"] .financial-education-tip-content {
+    color: #b0b0b0;
+}
+
+html[data-theme="dark"] .financial-education-tip-content strong {
+    color: var(--white);
+}
+
+/* Glossary */
+html[data-theme="dark"] .financial-education-glossary-item {
+    border-bottom-color: #3a3a3a;
+}
+
+html[data-theme="dark"] .financial-education-glossary-term {
+    color: var(--brand-cyan);
+}
+
+html[data-theme="dark"] .financial-education-glossary-definition {
+    color: #b0b0b0;
+}
+
+/* CTA Section */
+html[data-theme="dark"] .financial-education-cta-card {
+    background: linear-gradient(135deg, var(--brand-orange) 0%, #ff8c42 100%);
+}
+
+/* Responsive - Mobile */
+@media (max-width: 768px) {
+    .financial-education-hero {
+        padding-top: var(--space-10);
+        padding-bottom: var(--space-8);
+    }
+
+    .financial-education-hero-title {
+        font-size: var(--text-3xl);
+    }
+
+    .financial-education-hero-subtitle {
+        font-size: var(--text-base);
+    }
+
+    .financial-education-section-title,
+    .financial-education-cta-title {
+        font-size: var(--text-2xl);
+    }
+
+    .financial-education-pillars,
+    .financial-education-two-columns,
+    .financial-education-cta {
+        padding-top: var(--space-10);
+        padding-bottom: var(--space-10);
+    }
+}

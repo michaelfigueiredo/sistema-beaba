@@ -1,0 +1,22 @@
+.terms {
+    margin-top: 1em;
+    max-width: 350px !important;
+}
+
+.terms__title {
+    font-size: 1em;
+    padding: 1em;
+}
+
+.terms__login {
+    text-decoration: underline;
+}
+
+.terms__logotipo {
+    padding: 1.5em 0;
+
+    img {
+        width: 150px;
+        height: auto;
+    }
+}

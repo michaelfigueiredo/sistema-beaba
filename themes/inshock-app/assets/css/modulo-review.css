@@ -1,0 +1,1213 @@
+/* Module Review Page Styles - Padrão Dashboard */
+
+/* ============================================
+   DESIGN SYSTEM TOKENS
+   ============================================ */
+
+:root {
+    /* Dark Mode Colors for Module Review */
+    --modulo-review-bg-primary: #1a1a1a;
+    --modulo-review-bg-card: #2a2a2a;
+    --modulo-review-bg-secondary: #3a3a3a;
+    --modulo-review-text-primary: #ffffff;
+    --modulo-review-text-secondary: #b0b0b0;
+    --modulo-review-border: #3a3a3a;
+}
+
+.modulo-review-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--space-12) var(--space-8);
+    min-height: calc(100vh - 200px);
+}
+
+/* ============================================
+   BREADCRUMB
+   ============================================ */
+
+.modulo-review-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-8);
+    margin: var(--space-6) 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.modulo-review-breadcrumb a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--brand-orange);
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition-base);
+}
+
+.modulo-review-breadcrumb a:hover {
+    color: var(--brand-orange-deep);
+    text-decoration: underline;
+}
+
+.modulo-review-breadcrumb-icon {
+    width: 18px;
+    height: 18px;
+    display: inline-block;
+}
+
+.modulo-review-breadcrumb-separator {
+    color: var(--text-secondary);
+    margin: 0 var(--space-1);
+}
+
+.modulo-review-breadcrumb-current {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* ============================================
+   HEADER SECTION - Título + Recompensa
+   ============================================ */
+
+.modulo-review-header-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-8);
+    margin-bottom: var(--space-12);
+    flex-wrap: wrap;
+}
+
+.modulo-review-header-content {
+    flex: 1;
+    min-width: 250px;
+}
+
+.modulo-review-title {
+    font-size: 2.5rem;
+    font-weight: var(--font-black);
+    color: var(--beaba-charcoal);
+    margin-bottom: var(--space-3);
+    margin-top: 0;
+}
+
+.modulo-review-subtitle {
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+    line-height: var(--leading-relaxed);
+    margin: 0;
+}
+
+.modulo-review-reward-badge {
+    background: linear-gradient(135deg, var(--brand-orange) 0%, var(--brand-orange-vibrant) 100%);
+    border-radius: var(--radius-super-xl);
+    padding: var(--space-6) var(--space-8);
+    color: var(--white);
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(242, 101, 34, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    white-space: nowrap;
+}
+
+.modulo-review-reward-label {
+    display: block;
+    font-size: var(--text-xs);
+    font-weight: var(--font-black);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+.modulo-review-reward-value {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 28px;
+    font-weight: var(--font-black);
+    margin: 0;
+}
+
+.modulo-review-reward-value i {
+    font-size: 24px;
+}
+
+/* ============================================
+   TOP RESOURCES GRID - Game, Dica, Avaliar
+   ============================================ */
+
+.modulo-review-top-resources {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-8);
+    margin-bottom: var(--space-12);
+}
+
+/* ============================================
+   MAIN 2-COLUMN GRID - Aulas + Teste
+   ============================================ */
+
+.modulo-review-main-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--space-8);
+    align-items: start;
+}
+
+/* Lessons Section - Left Column */
+.modulo-review-lessons-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+.modulo-review-section-title {
+    font-size: 1.5rem;
+    font-weight: var(--font-black);
+    color: var(--brand-orange);
+    margin-bottom: var(--space-6);
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+/* Lessons Grid */
+.modulo-review-lessons-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+}
+
+.modulo-review-lesson-card {
+    background-color: var(--white);
+    border: none;
+    border-radius: var(--radius-super-xl);
+    padding: var(--space-8);
+    transition: var(--transition-all);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.modulo-review-lesson-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+}
+
+/* Aula Concluída - visual especial */
+.modulo-review-lesson-card.completed {
+    background-color: var(--white);
+    border: 3px solid var(--beaba-success);
+}
+
+.modulo-review-lesson-card.completed:hover {
+    box-shadow: 0 12px 32px rgba(0, 200, 83, 0.2);
+}
+
+/* Badge de Status da Aula */
+.modulo-review-lesson-badge-status {
+    margin-bottom: var(--space-4);
+}
+
+.modulo-review-lesson-badge-status .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--text-xs);
+    font-weight: var(--font-bold);
+    text-transform: uppercase;
+    border-radius: var(--radius-full);
+}
+
+.modulo-review-lesson-badge-status .badge-success {
+    background-color: rgba(0, 200, 83, 0.15);
+    color: var(--beaba-success);
+}
+
+.modulo-review-lesson-badge-status .badge-info {
+    background-color: rgba(59, 130, 246, 0.15);
+    color: var(--feedback-info);
+}
+
+.modulo-review-lesson-header {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
+    flex: 1;
+}
+
+.modulo-review-lesson-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background-color: var(--icon-bg-cyan);
+    border-radius: var(--radius-lg);
+    color: var(--brand-cyan);
+    font-size: 24px;
+    flex-shrink: 0;
+    transition: var(--transition-base);
+}
+
+.modulo-review-lesson-card.completed .modulo-review-lesson-icon {
+    background-color: rgba(0, 200, 83, 0.15);
+    color: var(--beaba-success);
+}
+
+.modulo-review-lesson-info {
+    flex: 1;
+}
+
+.modulo-review-lesson-title {
+    font-size: 1.05rem;
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin: 0 0 var(--space-2) 0;
+}
+
+.modulo-review-lesson-description {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: var(--leading-relaxed);
+    margin: 0;
+}
+
+.modulo-review-lesson-completion-date {
+    font-size: var(--text-xs);
+    color: var(--status-success);
+    font-weight: var(--font-semibold);
+    margin: var(--space-2) 0 0 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+/* Badge de Conclusão */
+.modulo-review-lesson-card .badge {
+    flex-shrink: 0;
+    font-size: 14px;
+}
+
+/* Ações da Aula */
+.modulo-review-lesson-actions {
+    display: flex;
+    gap: var(--space-2);
+    margin-top: var(--space-6);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--gray-200);
+}
+
+.modulo-review-lesson-actions .btn {
+    flex: 1;
+    width: 100%;
+    padding: var(--space-3) var(--space-6);
+    border-bottom: 4px solid;
+}
+
+.modulo-review-lesson-actions .btn-secondary {
+    border-bottom-color: var(--brand-orange);
+}
+
+.modulo-review-lesson-actions .btn-secondary:active {
+    transform: translateY(2px);
+    border-bottom-width: 2px;
+}
+
+/* Empty State */
+.modulo-review-empty {
+    color: var(--text-secondary);
+    text-align: center;
+    padding: var(--space-8);
+}
+
+/* ============================================
+   TEST SECTION - Right Column (Sticky)
+   ============================================ */
+
+.modulo-review-test-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+/* Test Card - Sticky on Scroll */
+.modulo-review-test-card {
+    background-color: var(--white);
+    border: none;
+    border-radius: var(--radius-super-xl);
+    padding: var(--space-8);
+    transition: var(--transition-all);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.modulo-review-test-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+}
+
+.modulo-review-test-sticky {
+    position: sticky;
+    top: 20px;
+    z-index: 10;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+}
+
+.modulo-review-test-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+}
+
+.modulo-review-test-header i {
+    font-size: 24px;
+    color: var(--brand-orange);
+}
+
+.modulo-review-test-title {
+    font-size: 1.1rem;
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.modulo-review-test-score {
+    background-color: var(--brand-orange-light);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    text-align: center;
+    margin-bottom: var(--space-4);
+}
+
+.modulo-review-test-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: var(--font-bold);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-2);
+    text-transform: uppercase;
+}
+
+.modulo-review-test-value {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: var(--font-black);
+    color: var(--brand-orange);
+}
+
+.modulo-review-test-status {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+}
+
+.modulo-review-test-empty {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    text-align: center;
+    margin-bottom: var(--space-4);
+}
+
+.modulo-review-test-btn {
+    display: block;
+    width: 100%;
+    background-color: var(--brand-cyan);
+    color: var(--white);
+    padding: var(--space-3) var(--space-6);
+    border: none;
+    border-radius: var(--radius-full);
+    border-bottom: 4px solid var(--brand-cyan-dark);
+    text-decoration: none;
+    font-size: var(--text-sm);
+    font-weight: var(--font-bold);
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: var(--transition-all);
+    text-align: center;
+}
+
+.modulo-review-test-btn:hover {
+    background-color: var(--brand-cyan-dark);
+    text-decoration: none;
+}
+
+.modulo-review-test-btn:active {
+    transform: translateY(2px);
+    border-bottom-width: 2px;
+}
+
+/* Test Result States */
+.modulo-review-test-result {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.modulo-review-test-result.passed .modulo-review-test-status {
+    color: var(--status-success);
+}
+
+.modulo-review-test-result.passed .modulo-review-test-status i {
+    color: var(--status-success);
+}
+
+.modulo-review-test-result.failed .modulo-review-test-status {
+    color: var(--status-danger);
+}
+
+.modulo-review-test-result.failed .modulo-review-test-status i {
+    color: var(--status-danger);
+}
+
+/* Test Empty State */
+.modulo-review-test-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-8) var(--space-4);
+    text-align: center;
+}
+
+.modulo-review-test-empty-icon {
+    width: 64px;
+    height: 64px;
+    background-color: var(--bg-secondary);
+    color: var(--text-secondary);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--text-3xl);
+}
+
+.modulo-review-test-empty-text {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* Test Locked State */
+.modulo-review-test-locked {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-8) var(--space-4);
+    text-align: center;
+    background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-white) 100%);
+    border-radius: var(--radius-lg);
+    border: 2px dashed var(--border-light);
+}
+
+.modulo-review-test-locked-icon {
+    width: 64px;
+    height: 64px;
+    background-color: var(--bg-danger-light);
+    color: var(--status-danger);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--text-3xl);
+}
+
+.modulo-review-test-locked-title {
+    font-size: var(--text-base);
+    font-weight: var(--font-bold);
+    color: var(--status-danger);
+    margin: 0;
+}
+
+.modulo-review-test-locked-text {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    margin: 0;
+    line-height: var(--leading-relaxed);
+}
+
+.modulo-review-test-locked-progress {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.modulo-review-test-locked-bar {
+    width: 100%;
+    height: 8px;
+    background-color: var(--bg-secondary);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.modulo-review-test-locked-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--brand-cyan) 0%, var(--brand-blue) 100%);
+    transition: width 0.3s ease;
+    border-radius: var(--radius-full);
+}
+
+.modulo-review-test-locked-status {
+    font-size: var(--text-xs);
+    font-weight: var(--font-semibold);
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* Resources Section */
+.modulo-review-resources {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+/* Resource Card - Similar to pais-tip-card */
+.modulo-review-resource-card {
+    background-color: var(--white);
+    border: none;
+    border-radius: var(--radius-super-xl);
+    padding: var(--space-10);
+    transition: var(--transition-all);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-8);
+    text-decoration: none;
+    color: inherit;
+    min-height: 320px;
+    justify-content: space-between;
+}
+
+.modulo-review-resource-card-link {
+    cursor: pointer;
+}
+
+.modulo-review-resource-card-button {
+    cursor: pointer;
+}
+
+.modulo-review-resource-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.18);
+}
+
+.modulo-review-resource-icon {
+    width: 90px;
+    height: 90px;
+    background: linear-gradient(135deg, var(--brand-orange-light) 0%, rgba(255, 244, 237, 0.8) 100%);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: var(--brand-orange);
+    flex-shrink: 0;
+    transition: var(--transition-all);
+}
+
+.modulo-review-resource-card:hover .modulo-review-resource-icon {
+    transform: scale(1.15) rotate(5deg);
+}
+
+/* Resource Content */
+.modulo-review-resource-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    flex: 1;
+    width: 100%;
+}
+
+.modulo-review-resource-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+
+.modulo-review-resource-description {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Resource Button */
+.modulo-review-resource-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    padding: var(--space-5) var(--space-10);
+    border: none;
+    border-radius: var(--radius-full);
+    border-bottom: 5px solid;
+    text-decoration: none;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-transform: capitalize;
+    cursor: pointer;
+    transition: var(--transition-all);
+    white-space: nowrap;
+    align-self: flex-start;
+    width: 100%;
+}
+
+.modulo-review-resource-btn:active {
+    transform: translateY(2px);
+    border-bottom-width: 2px;
+}
+
+/* Button Variants */
+.modulo-review-resource-btn-primary {
+    background: linear-gradient(135deg, var(--brand-orange) 0%, var(--brand-orange-vibrant) 100%);
+    color: var(--white);
+    border-bottom-color: var(--brand-orange-deep);
+}
+
+.modulo-review-resource-btn-primary:hover {
+    background: linear-gradient(135deg, var(--brand-orange-vibrant) 0%, #ff8c42 100%);
+    transform: translateY(-2px);
+}
+
+.modulo-review-resource-btn-primary:active {
+    transform: translateY(1px);
+    border-bottom-width: 3px;
+}
+
+.modulo-review-resource-btn-secondary {
+    background: linear-gradient(135deg, var(--brand-cyan) 0%, #0096b4 100%);
+    color: var(--white);
+    border-bottom-color: var(--brand-cyan-dark);
+}
+
+.modulo-review-resource-btn-secondary:hover {
+    background: linear-gradient(135deg, #0096b4 0%, #007a90 100%);
+    transform: translateY(-2px);
+}
+
+.modulo-review-resource-btn-secondary:active {
+    transform: translateY(1px);
+    border-bottom-width: 3px;
+}
+
+.modulo-review-resource-btn-success {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: var(--white);
+    border-bottom-color: #047857;
+}
+
+.modulo-review-resource-btn-success:hover {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    transform: translateY(-2px);
+}
+
+.modulo-review-resource-btn-success:active {
+    transform: translateY(1px);
+    border-bottom-width: 3px;
+}
+
+/* Reward Badge - Padrão Dashboard */
+.modulo-review-reward {
+    background: linear-gradient(135deg, var(--brand-orange) 0%, var(--brand-orange-vibrant) 100%);
+    border-radius: var(--radius-super-xl);
+    padding: var(--space-8);
+    text-align: center;
+    color: var(--white);
+    margin-top: var(--space-12);
+    box-shadow: 0 8px 24px rgba(242, 101, 34, 0.2);
+}
+
+/* ============================================
+   BREADCRUMB - DARK MODE
+   ============================================ */
+
+html[data-theme="dark"] .modulo-review-breadcrumb {
+    color: var(--modulo-review-text-secondary);
+}
+
+html[data-theme="dark"] .modulo-review-breadcrumb a {
+    color: var(--brand-orange);
+}
+
+html[data-theme="dark"] .modulo-review-breadcrumb a:hover {
+    color: #ff8c42;
+}
+
+html[data-theme="dark"] .modulo-review-breadcrumb-separator {
+    color: var(--modulo-review-text-secondary);
+}
+
+html[data-theme="dark"] .modulo-review-breadcrumb-current {
+    color: var(--modulo-review-text-primary);
+}
+
+/* ============================================
+   DARK MODE
+   ============================================ */
+
+html[data-theme="dark"] .modulo-review-container {
+    background-color: var(--modulo-review-bg-primary);
+}
+
+/* Header Section - Dark Mode */
+html[data-theme="dark"] .modulo-review-title {
+    color: var(--modulo-review-text-primary);
+}
+
+html[data-theme="dark"] .modulo-review-subtitle {
+    color: var(--modulo-review-text-secondary);
+}
+
+html[data-theme="dark"] .modulo-review-reward-badge {
+    background: linear-gradient(135deg, var(--brand-orange) 0%, #ff8c42 100%);
+    box-shadow: 0 8px 24px rgba(242, 101, 34, 0.3);
+}
+
+/* Section Titles - Dark Mode */
+html[data-theme="dark"] .modulo-review-section-title {
+    color: var(--brand-orange);
+}
+
+/* Lesson Cards - Dark Mode */
+html[data-theme="dark"] .modulo-review-lesson-card {
+    background-color: var(--modulo-review-bg-card);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--modulo-review-border);
+}
+
+html[data-theme="dark"] .modulo-review-lesson-card:hover {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    border-color: var(--modulo-review-bg-secondary);
+}
+
+html[data-theme="dark"] .modulo-review-lesson-card.completed {
+    border-color: #4caf50;
+    background-color: var(--modulo-review-bg-card);
+}
+
+html[data-theme="dark"] .modulo-review-lesson-card.completed:hover {
+    box-shadow: 0 12px 32px rgba(76, 175, 80, 0.3);
+}
+
+html[data-theme="dark"] .modulo-review-lesson-icon {
+    background-color: rgba(100, 200, 220, 0.2);
+    color: #64c8dc;
+}
+
+html[data-theme="dark"] .modulo-review-lesson-card.completed .modulo-review-lesson-icon {
+    background-color: rgba(76, 175, 80, 0.2);
+    color: #4caf50;
+}
+
+html[data-theme="dark"] .modulo-review-lesson-title {
+    color: var(--modulo-review-text-primary);
+}
+
+html[data-theme="dark"] .modulo-review-lesson-description {
+    color: var(--modulo-review-text-secondary);
+}
+
+html[data-theme="dark"] .modulo-review-lesson-completion-date {
+    color: #4caf50;
+}
+
+html[data-theme="dark"] .modulo-review-lesson-badge-status .badge-success {
+    background-color: rgba(76, 175, 80, 0.2);
+    color: #4caf50;
+}
+
+html[data-theme="dark"] .modulo-review-lesson-badge-status .badge-info {
+    background-color: rgba(100, 150, 200, 0.2);
+    color: #64c8dc;
+}
+
+html[data-theme="dark"] .modulo-review-lesson-actions {
+    border-top-color: var(--modulo-review-border);
+}
+
+html[data-theme="dark"] .modulo-review-lesson-actions .btn-secondary {
+    color: var(--brand-orange);
+    border-color: var(--brand-orange);
+}
+
+html[data-theme="dark"] .modulo-review-lesson-actions .btn-secondary:hover {
+    background-color: var(--brand-orange);
+    color: var(--white);
+}
+
+/* Test Cards - Dark Mode */
+html[data-theme="dark"] .modulo-review-test-card {
+    background-color: var(--modulo-review-bg-card);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--modulo-review-border);
+}
+
+html[data-theme="dark"] .modulo-review-test-card:hover {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    border-color: var(--modulo-review-bg-secondary);
+}
+
+html[data-theme="dark"] .modulo-review-test-header {
+    border-bottom: 1px solid var(--modulo-review-border);
+    padding-bottom: var(--space-6);
+}
+
+html[data-theme="dark"] .modulo-review-test-header i {
+    color: var(--brand-orange);
+}
+
+html[data-theme="dark"] .modulo-review-test-title {
+    color: var(--modulo-review-text-primary);
+}
+
+html[data-theme="dark"] .modulo-review-test-score {
+    background-color: rgba(242, 101, 34, 0.15);
+    border: 1px solid rgba(242, 101, 34, 0.3);
+}
+
+html[data-theme="dark"] .modulo-review-test-label {
+    color: var(--modulo-review-text-secondary);
+}
+
+html[data-theme="dark"] .modulo-review-test-value {
+    color: var(--brand-orange);
+}
+
+html[data-theme="dark"] .modulo-review-test-status {
+    color: var(--modulo-review-text-secondary);
+}
+
+html[data-theme="dark"] .modulo-review-test-empty {
+    color: var(--modulo-review-text-secondary);
+}
+
+html[data-theme="dark"] .modulo-review-test-empty-icon {
+    background-color: var(--modulo-review-bg-secondary);
+    color: var(--modulo-review-text-secondary);
+}
+
+html[data-theme="dark"] .modulo-review-test-empty-text {
+    color: var(--modulo-review-text-secondary);
+}
+
+html[data-theme="dark"] .modulo-review-test-locked {
+    background: linear-gradient(135deg, var(--modulo-review-bg-card) 0%, var(--modulo-review-bg-secondary) 100%);
+    border-color: var(--modulo-review-bg-secondary);
+}
+
+html[data-theme="dark"] .modulo-review-test-locked-icon {
+    background-color: rgba(239, 83, 80, 0.2);
+    color: #ff7b7b;
+}
+
+html[data-theme="dark"] .modulo-review-test-locked-title {
+    color: #ff7b7b;
+}
+
+html[data-theme="dark"] .modulo-review-test-locked-text {
+    color: var(--modulo-review-text-secondary);
+}
+
+html[data-theme="dark"] .modulo-review-test-locked-bar {
+    background-color: var(--modulo-review-bg-secondary);
+}
+
+html[data-theme="dark"] .modulo-review-test-locked-status {
+    color: var(--modulo-review-text-secondary);
+}
+
+html[data-theme="dark"] .modulo-review-test-btn {
+    border-bottom-color: #0891b2;
+}
+
+html[data-theme="dark"] .modulo-review-test-btn:hover {
+    background-color: #0891b2;
+}
+
+html[data-theme="dark"] .modulo-review-test-result.passed .modulo-review-test-status,
+html[data-theme="dark"] .modulo-review-test-result.passed .modulo-review-test-status i {
+    color: #4caf50;
+}
+
+html[data-theme="dark"] .modulo-review-test-result.failed .modulo-review-test-status,
+html[data-theme="dark"] .modulo-review-test-result.failed .modulo-review-test-status i {
+    color: #ff7b7b;
+}
+
+/* Resource Cards - Dark Mode */
+html[data-theme="dark"] .modulo-review-resource-card {
+    background-color: var(--modulo-review-bg-card);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--modulo-review-border);
+}
+
+html[data-theme="dark"] .modulo-review-resource-card:hover {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    border-color: var(--modulo-review-bg-secondary);
+}
+
+html[data-theme="dark"] .modulo-review-resource-icon {
+    background: linear-gradient(135deg, rgba(242, 101, 34, 0.2) 0%, rgba(242, 101, 34, 0.1) 100%);
+    color: var(--brand-orange);
+}
+
+html[data-theme="dark"] .modulo-review-resource-title {
+    color: var(--modulo-review-text-primary);
+}
+
+html[data-theme="dark"] .modulo-review-resource-description {
+    color: var(--modulo-review-text-secondary);
+}
+
+
+/* Reward Section - Dark Mode */
+html[data-theme="dark"] .modulo-review-reward {
+    background: linear-gradient(135deg, var(--brand-orange) 0%, #ff8c42 100%);
+    box-shadow: 0 8px 24px rgba(242, 101, 34, 0.3);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+/* Desktop: 1025px+ */
+/* Layout padrão já definido acima */
+
+/* Tablet: 768px - 1024px */
+@media (max-width: 1024px) {
+    .modulo-review-breadcrumb {
+        padding: var(--space-4) var(--space-6);
+        font-size: 0.85rem;
+    }
+
+    .modulo-review-breadcrumb-icon {
+        width: 16px;
+        height: 16px;
+    }
+
+    .modulo-review-main-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modulo-review-top-resources {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .modulo-review-title {
+        font-size: 2rem;
+    }
+
+    .modulo-review-test-sticky {
+        position: relative;
+        top: 0;
+    }
+
+    .modulo-review-header-section {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .modulo-review-reward-badge {
+        width: 100%;
+    }
+}
+
+/* Small Tablet: 640px - 767px */
+@media (max-width: 768px) {
+    .modulo-review-container {
+        padding: var(--space-8) var(--space-6);
+    }
+
+    .modulo-review-title {
+        font-size: var(--text-2xl);
+    }
+
+    .modulo-review-top-resources {
+        grid-template-columns: 1fr;
+        gap: var(--space-6);
+    }
+
+    .modulo-review-lesson-header {
+        gap: var(--space-3);
+    }
+
+    .modulo-review-lesson-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+    }
+
+    .modulo-review-lesson-title {
+        font-size: var(--text-xs);
+    }
+
+    .modulo-review-lesson-description {
+        font-size: 11px;
+    }
+
+    .modulo-review-resource-card {
+        padding: var(--space-8);
+        min-height: 300px;
+    }
+
+    .modulo-review-resource-icon {
+        width: 70px;
+        height: 70px;
+        font-size: 2rem;
+    }
+
+    .modulo-review-resource-title {
+        font-size: 1.25rem;
+    }
+
+    .modulo-review-test-card {
+        padding: var(--space-6);
+    }
+}
+
+/* Mobile: < 640px */
+@media (max-width: 639px) {
+    .modulo-review-breadcrumb {
+        padding: var(--space-3) var(--space-4);
+        font-size: 0.8rem;
+        gap: var(--space-1);
+    }
+
+    .modulo-review-breadcrumb a {
+        gap: var(--space-1);
+    }
+
+    .modulo-review-breadcrumb-icon {
+        width: 14px;
+        height: 14px;
+    }
+
+    .modulo-review-breadcrumb-separator {
+        margin: 0 var(--space-1);
+    }
+
+    .modulo-review-container {
+        padding: var(--space-6) var(--space-4);
+    }
+
+    .modulo-review-header-section {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: var(--space-8);
+    }
+
+    .modulo-review-title {
+        font-size: 1.5rem;
+        margin-bottom: var(--space-2);
+    }
+
+    .modulo-review-subtitle {
+        font-size: 1rem;
+    }
+
+    .modulo-review-reward-badge {
+        width: 100%;
+    }
+
+    .modulo-review-top-resources {
+        grid-template-columns: 1fr;
+        gap: var(--space-4);
+        margin-bottom: var(--space-8);
+    }
+
+    .modulo-review-main-grid {
+        gap: var(--space-4);
+    }
+
+    .modulo-review-lessons-grid {
+        gap: var(--space-4);
+    }
+
+    /* Aulas em mobile */
+    .modulo-review-lesson-card {
+        padding: var(--space-4);
+    }
+
+    .modulo-review-lesson-header {
+        gap: var(--space-2);
+    }
+
+    .modulo-review-lesson-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+    }
+
+    .modulo-review-lesson-title {
+        font-size: 0.9rem;
+    }
+
+    .modulo-review-lesson-description {
+        font-size: 0.85rem;
+    }
+
+    .modulo-review-lesson-actions .btn {
+        padding: var(--space-2) var(--space-3);
+        font-size: var(--text-xs);
+    }
+
+    .modulo-review-resource-card {
+        padding: var(--space-6);
+        min-height: 280px;
+        gap: var(--space-5);
+    }
+
+    .modulo-review-resource-icon {
+        width: 70px;
+        height: 70px;
+        font-size: 2rem;
+    }
+
+    .modulo-review-resource-title {
+        font-size: 1.25rem;
+    }
+
+    .modulo-review-resource-description {
+        font-size: 0.9rem;
+    }
+
+    .modulo-review-resource-btn {
+        padding: var(--space-4) var(--space-6);
+        font-size: 0.95rem;
+        width: 100%;
+    }
+
+    .modulo-review-test-card {
+        padding: var(--space-4);
+    }
+
+    .modulo-review-test-header i {
+        font-size: 18px;
+    }
+
+    .modulo-review-test-title {
+        font-size: 0.95rem;
+    }
+
+    .modulo-review-test-value {
+        font-size: 2rem;
+    }
+}

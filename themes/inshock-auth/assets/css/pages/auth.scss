@@ -1,0 +1,29 @@
+.auth {
+    margin-top: 7em;
+    max-width: 350px !important;
+}
+
+.auth__title {
+    font-size: 1em;
+    padding: 1em;
+    color: var(--color-gray);
+}
+
+.auth__login {
+    text-decoration: underline;
+}
+
+.auth__logotipo {
+    padding: 1.5em 0;
+
+    img {
+        width: 150px;
+        height: auto;
+    }
+}
+
+.auth_form {
+    color: var(--color-gray);
+    margin-top: 1em;
+    margin-bottom: 1em;
+}

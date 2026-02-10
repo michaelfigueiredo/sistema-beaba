@@ -1,0 +1,399 @@
+// Game Beaba Invest - Styles
+// themes/inshock-company/assets/css/pages/game.scss
+
+// Summary Cards
+.game-summary {
+    .small-box {
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .inner {
+            h3 {
+                font-size: 1.8rem;
+                font-weight: 700;
+                margin-bottom: 0.25rem;
+            }
+
+            p {
+                font-size: 0.9rem;
+                margin: 0;
+                opacity: 0.9;
+            }
+        }
+
+        .icon {
+            .material-icons {
+                font-size: 64px;
+                opacity: 0.3;
+                position: absolute;
+                right: 15px;
+                top: 50%;
+                transform: translateY(-50%);
+            }
+        }
+    }
+}
+
+// Filters Section
+.game-filters {
+    .card {
+        border-radius: 8px;
+    }
+
+    .form-group {
+        label {
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: #666;
+        }
+    }
+}
+
+// Table Styles
+#gameStudentsTable {
+    th {
+        font-weight: 600;
+        font-size: 0.85rem;
+        white-space: nowrap;
+    }
+
+    td {
+        vertical-align: middle;
+    }
+
+    .badge {
+        font-weight: 500;
+        font-size: 0.75rem;
+        padding: 0.35em 0.65em;
+    }
+
+    .btn-sm {
+        padding: 0.25rem 0.4rem;
+
+        .material-icons {
+            font-size: 18px;
+            vertical-align: middle;
+        }
+    }
+}
+
+// Student Detail Page
+.game-student-summary {
+    .card {
+        border-radius: 8px;
+        border: none;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transition: transform 0.2s ease;
+
+        &:hover {
+            transform: translateY(-2px);
+        }
+
+        .card-body {
+            padding: 1.25rem;
+        }
+
+        h6 {
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+            opacity: 0.8;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .icon-box {
+            .material-icons {
+                transition: transform 0.2s ease;
+            }
+        }
+
+        &:hover .icon-box .material-icons {
+            transform: scale(1.1);
+        }
+    }
+}
+
+// Tabs Styling
+.game-student-tabs {
+    .nav-tabs {
+        border-bottom: 2px solid #dee2e6;
+        margin-bottom: 0;
+
+        .nav-link {
+            border: none;
+            color: #666;
+            padding: 0.75rem 1.25rem;
+            font-weight: 500;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s ease;
+
+            &:hover {
+                color: #007bff;
+                background-color: rgba(0, 123, 255, 0.05);
+            }
+
+            &.active {
+                color: #007bff;
+                background-color: transparent;
+                border-bottom-color: #007bff;
+            }
+
+            .material-icons {
+                font-size: 18px;
+            }
+        }
+    }
+
+    .tab-content {
+        padding-top: 1rem;
+
+        .card {
+            border-radius: 0 0 8px 8px;
+            border-top: none;
+        }
+    }
+}
+
+// Wallet Cards
+#wallet {
+    .card {
+        border-radius: 8px;
+        transition: box-shadow 0.2s ease;
+
+        &:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            font-weight: 600;
+            border-radius: 8px 8px 0 0;
+
+            .material-icons {
+                font-size: 20px;
+            }
+        }
+
+        .form-control {
+            border-radius: 6px;
+
+            &:focus {
+                box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.15);
+            }
+        }
+    }
+}
+
+// Assets Table
+#assets {
+    .table {
+        th {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #495057;
+        }
+
+        td {
+            vertical-align: middle;
+        }
+
+        .btn-sm {
+            padding: 0.25rem 0.4rem;
+
+            .material-icons {
+                font-size: 16px;
+            }
+        }
+    }
+}
+
+// Investments Form
+#investments {
+    .form-group {
+        label {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+
+            .badge {
+                font-size: 0.7rem;
+                margin-right: 0.5rem;
+            }
+        }
+
+        small {
+            font-size: 0.75rem;
+        }
+    }
+
+    .input-group-text {
+        font-weight: 600;
+        background-color: #f8f9fa;
+    }
+
+    .alert-info {
+        border-radius: 6px;
+        font-size: 0.95rem;
+
+        #inv_total_display {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+    }
+}
+
+// History Table
+#history,
+#yields {
+    .table-sm {
+        th {
+            font-weight: 600;
+            font-size: 0.8rem;
+            padding: 0.5rem;
+        }
+
+        td {
+            font-size: 0.85rem;
+            padding: 0.5rem;
+            vertical-align: middle;
+        }
+
+        .badge {
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+    }
+
+    #history_filter {
+        min-width: 180px;
+    }
+}
+
+// Modals
+.modal {
+    .modal-header {
+        border-radius: 0.3rem 0.3rem 0 0;
+
+        .modal-title {
+            font-weight: 600;
+
+            .material-icons {
+                font-size: 24px;
+            }
+        }
+    }
+
+    .modal-body {
+        .form-group {
+            label {
+                font-weight: 500;
+                margin-bottom: 0.5rem;
+            }
+        }
+
+        .alert {
+            border-radius: 6px;
+        }
+    }
+
+    .modal-footer {
+        .btn {
+            .material-icons {
+                font-size: 18px;
+            }
+        }
+    }
+}
+
+// Quick Credit Modal
+#quickCreditModal {
+    .form-control-lg {
+        font-size: 1.25rem;
+        font-weight: 600;
+        text-align: center;
+    }
+}
+
+// Add Asset Modal
+#addAssetModal {
+    #add_asset_preview {
+        border-left: 4px solid #17a2b8;
+
+        #preview_price,
+        #preview_yield {
+            font-weight: 700;
+            color: #007bff;
+        }
+    }
+}
+
+// Spinner Loading
+.spinner-border {
+    width: 2rem;
+    height: 2rem;
+}
+
+// Responsive Adjustments
+@media (max-width: 768px) {
+    .game-summary {
+        .small-box {
+            .inner h3 {
+                font-size: 1.4rem;
+            }
+        }
+    }
+
+    .game-student-tabs {
+        .nav-tabs {
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+
+            .nav-link {
+                white-space: nowrap;
+                padding: 0.5rem 0.75rem;
+                font-size: 0.85rem;
+
+                .material-icons {
+                    font-size: 16px;
+                }
+
+                span:not(.material-icons) {
+                    display: none;
+                }
+            }
+        }
+    }
+
+    .game-student-summary {
+        .card h3 {
+            font-size: 1.25rem;
+        }
+    }
+}
+
+@media (max-width: 576px) {
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 0.75rem;
+
+        .btn {
+            width: 100%;
+        }
+    }
+
+    #wallet {
+        .col-md-6 {
+            margin-bottom: 1rem;
+        }
+    }
+}

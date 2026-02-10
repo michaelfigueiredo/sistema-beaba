@@ -1,0 +1,441 @@
+/* ============================================
+   ÁREA DOS PAIS - Página principal
+   ============================================ */
+
+/* ============================================
+   BREADCRUMB NAVIGATION
+   ============================================ */
+
+.pais-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-4) 0 var(--space-6) 0;
+    margin-bottom: var(--space-8);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--bg-secondary);
+}
+
+.pais-breadcrumb a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--brand-orange);
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition-base);
+}
+
+.pais-breadcrumb a:hover {
+    color: var(--brand-orange-deep);
+    text-decoration: underline;
+}
+
+.pais-breadcrumb-icon {
+    width: 18px;
+    height: 18px;
+    display: inline-block;
+}
+
+.pais-breadcrumb-separator {
+    color: var(--text-secondary);
+    margin: 0 var(--space-1);
+}
+
+.pais-breadcrumb-current {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* Dark Mode - Breadcrumb */
+html[data-theme="dark"] .pais-breadcrumb {
+    color: #b0b0b0;
+    border-bottom-color: #3a3a3a;
+}
+
+html[data-theme="dark"] .pais-breadcrumb a {
+    color: var(--brand-orange);
+}
+
+html[data-theme="dark"] .pais-breadcrumb a:hover {
+    color: #ff8c42;
+}
+
+html[data-theme="dark"] .pais-breadcrumb-separator {
+    color: #b0b0b0;
+}
+
+html[data-theme="dark"] .pais-breadcrumb-current {
+    color: var(--white);
+}
+
+/* Responsive - Breadcrumb */
+@media (max-width: 768px) {
+    .pais-breadcrumb {
+        padding: var(--space-3) 0 var(--space-4) 0;
+        margin-bottom: var(--space-6);
+        font-size: 0.8rem;
+        gap: var(--space-1);
+        flex-wrap: wrap;
+    }
+
+    .pais-breadcrumb a {
+        gap: var(--space-1);
+    }
+
+    .pais-breadcrumb-icon {
+        width: 14px;
+        height: 14px;
+    }
+}
+
+.pais-main {
+    min-height: calc(100vh - 200px);
+    background-color: var(--white);
+}
+
+.pais-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--space-12) var(--space-8);
+}
+
+/* ============================================
+   PAGE HEADER
+   ============================================ */
+
+.pais-header {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-8);
+    margin-bottom: var(--space-12);
+}
+
+.pais-header-icon {
+    width: 64px;
+    height: 64px;
+    background-color: rgba(242, 101, 34, 0.15);
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    color: var(--brand-orange);
+    flex-shrink: 0;
+}
+
+.pais-header-content {
+    flex: 1;
+}
+
+.pais-title {
+    font-size: var(--text-5xl);
+    font-weight: var(--font-black);
+    color: var(--beaba-charcoal);
+    margin: 0 0 var(--space-2) 0;
+}
+
+.pais-subtitle {
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+    margin: 0;
+    line-height: var(--leading-relaxed);
+}
+
+/* ============================================
+   WELCOME CARD
+   ============================================ */
+
+.pais-welcome-card {
+    background: linear-gradient(135deg, rgba(242, 101, 34, 0.05) 0%, rgba(0, 150, 180, 0.05) 100%);
+    border: 2px solid rgba(242, 101, 34, 0.2);
+    border-radius: var(--radius-super-xl);
+    padding: var(--space-8);
+    margin-bottom: var(--space-12);
+}
+
+.pais-welcome-content {
+    max-width: 800px;
+}
+
+.pais-welcome-title {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-bold);
+    color: var(--brand-orange);
+    margin: 0 0 var(--space-4) 0;
+}
+
+.pais-welcome-text {
+    font-size: var(--text-base);
+    color: var(--text-primary);
+    line-height: var(--leading-relaxed);
+    margin: 0;
+}
+
+/* ============================================
+   TIPS SECTION
+   ============================================ */
+
+.pais-section-title {
+    font-size: var(--text-3xl);
+    font-weight: var(--font-black);
+    color: var(--beaba-charcoal);
+    margin-bottom: var(--space-8);
+}
+
+.pais-tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-8);
+    margin-bottom: var(--space-12);
+}
+
+/* ============================================
+   TIP CARD
+   ============================================ */
+
+.pais-tip-card {
+    background-color: var(--white);
+    border: 2px solid var(--border-light);
+    border-radius: var(--radius-super-xl);
+    padding: var(--space-8);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    transition: var(--transition-all);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.pais-tip-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+    border-color: var(--brand-orange);
+}
+
+.pais-tip-icon {
+    width: 56px;
+    height: 56px;
+    background-color: rgba(242, 101, 34, 0.15);
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: var(--brand-orange);
+    flex-shrink: 0;
+}
+
+.pais-tip-content {
+    flex: 1;
+}
+
+.pais-tip-title {
+    font-size: var(--text-lg);
+    font-weight: var(--font-bold);
+    color: var(--beaba-charcoal);
+    margin: 0 0 var(--space-2) 0;
+}
+
+.pais-tip-description {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: var(--leading-relaxed);
+    margin: 0;
+}
+
+/* ============================================
+   TIP BUTTONS
+   ============================================ */
+
+.pais-tip-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-6);
+    border: none;
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+    font-weight: var(--font-bold);
+    cursor: pointer;
+    transition: var(--transition-all);
+    text-transform: uppercase;
+    border-bottom: 4px solid;
+}
+
+.pais-tip-btn:hover {
+    transform: translateY(-2px);
+}
+
+.pais-tip-btn:active {
+    transform: translateY(2px);
+    border-bottom-width: 2px;
+}
+
+.pais-tip-btn-primary {
+    background-color: var(--brand-orange);
+    color: var(--white);
+    border-bottom-color: #c86917;
+}
+
+.pais-tip-btn-primary:hover {
+    background-color: #ff9800;
+}
+
+/* Card as Link */
+.pais-tip-card-link {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+}
+
+.pais-tip-btn-secondary {
+    background-color: var(--brand-cyan);
+    color: var(--white);
+    border-bottom-color: #0891b2;
+}
+
+.pais-tip-btn-secondary:hover {
+    background-color: #06b6d4;
+}
+
+.pais-tip-btn-success {
+    background-color: var(--beaba-success);
+    color: var(--white);
+    border-bottom-color: #16a34a;
+}
+
+.pais-tip-btn-success:hover {
+    background-color: #4ade80;
+}
+
+/* ============================================
+   FOOTER ACTIONS
+   ============================================ */
+
+.pais-footer-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-12);
+}
+
+/* ============================================
+   DARK MODE
+   ============================================ */
+
+html[data-theme="dark"] .pais-main {
+    background-color: #1a1a1a;
+}
+
+html[data-theme="dark"] .pais-title {
+    color: var(--white);
+}
+
+html[data-theme="dark"] .pais-subtitle {
+    color: #b0b0b0;
+}
+
+html[data-theme="dark"] .pais-welcome-card {
+    background: linear-gradient(135deg, rgba(242, 101, 34, 0.1) 0%, rgba(100, 200, 220, 0.1) 100%);
+    border-color: rgba(242, 101, 34, 0.3);
+}
+
+html[data-theme="dark"] .pais-welcome-title {
+    color: #ff9800;
+}
+
+html[data-theme="dark"] .pais-welcome-text {
+    color: #b0b0b0;
+}
+
+html[data-theme="dark"] .pais-section-title {
+    color: var(--white);
+}
+
+html[data-theme="dark"] .pais-tip-card {
+    background-color: #2a2a2a;
+    border-color: #3a3a3a;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+html[data-theme="dark"] .pais-tip-card:hover {
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+    border-color: var(--brand-orange);
+}
+
+html[data-theme="dark"] .pais-tip-title {
+    color: var(--white);
+}
+
+html[data-theme="dark"] .pais-tip-description {
+    color: #b0b0b0;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+    .pais-container {
+        padding: var(--space-8) var(--space-6);
+    }
+
+    .pais-header {
+        flex-direction: column;
+        gap: var(--space-6);
+    }
+
+    .pais-header-icon {
+        width: 56px;
+        height: 56px;
+        font-size: 28px;
+    }
+
+    .pais-title {
+        font-size: var(--text-4xl);
+    }
+
+    .pais-subtitle {
+        font-size: var(--text-base);
+    }
+
+    .pais-welcome-card {
+        padding: var(--space-6);
+    }
+
+    .pais-welcome-title {
+        font-size: var(--text-xl);
+    }
+
+    .pais-section-title {
+        font-size: var(--text-2xl);
+    }
+
+    .pais-tips-grid {
+        gap: var(--space-6);
+    }
+}
+
+@media (max-width: 480px) {
+    .pais-container {
+        padding: var(--space-6) var(--space-4);
+    }
+
+    .pais-title {
+        font-size: var(--text-3xl);
+    }
+
+    .pais-section-title {
+        font-size: var(--text-xl);
+    }
+
+    .pais-tips-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pais-tip-card {
+        padding: var(--space-6);
+    }
+}

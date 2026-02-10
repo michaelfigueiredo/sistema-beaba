@@ -1,0 +1,47 @@
+# Dependencies
+/vendor/
+/node_modules/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+/log/
+*.log
+
+# Storage
+/storage/uploads/
+/storage/cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Composer
+composer.lock
+
+# Database
+*.db
+*.sqlite
+
+# Temp files
+*.tmp
+.cache/
+.session/
+
+# OS specific
+Thumbs.db
+.DS_Store
+
+# Test files (keep only essential)
+test_*.php
+debug/
+
+# Config with credentials
+# Note: Keep Config.php in repo but update credentials before production

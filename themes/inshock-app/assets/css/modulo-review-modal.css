@@ -1,0 +1,314 @@
+/* Rating Modal Styles */
+
+/* ============================================
+   DESIGN SYSTEM TOKENS
+   ============================================ */
+
+:root {
+    /* Modal Colors */
+    --modal-overlay-light: rgba(0, 0, 0, 0.5);
+    --modal-overlay-dark: rgba(0, 0, 0, 0.7);
+}
+
+.rating-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--modal-overlay-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.rating-modal {
+    background-color: var(--bg-card);
+    border-radius: var(--radius-2xl);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: slideUp 0.3s ease-in-out;
+}
+
+.rating-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-8);
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.rating-modal-title {
+    font-size: 1.5rem;
+    font-weight: var(--font-black);
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.rating-modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: var(--transition-base);
+    padding: 0;
+}
+
+.rating-modal-close:hover {
+    color: var(--brand-orange);
+    transform: rotate(90deg);
+}
+
+.rating-modal-body {
+    padding: var(--space-8);
+}
+
+.rating-modal-instruction {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    margin: 0 0 var(--space-8);
+    text-align: center;
+}
+
+/* Rating Stars */
+.rating-stars {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    margin-bottom: var(--space-8);
+}
+
+.rating-stars i {
+    font-size: 3rem;
+    color: var(--gray-300);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.rating-stars i:hover,
+.rating-stars i.hover {
+    color: var(--beaba-yellow);
+    transform: scale(1.1);
+}
+
+.rating-stars i.active {
+    color: var(--beaba-yellow);
+    text-shadow: 0 0 10px rgba(251, 191, 36, 0.4);
+}
+
+/* Rating Comment */
+.rating-comment {
+    width: 100%;
+    padding: var(--space-4);
+    border: 2px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    resize: vertical;
+    transition: var(--transition-base);
+    margin-bottom: var(--space-8);
+}
+
+.rating-comment:focus {
+    outline: none;
+    border-color: var(--brand-orange);
+    box-shadow: 0 0 0 3px rgba(242, 101, 34, 0.1);
+}
+
+.rating-comment::placeholder {
+    color: var(--text-secondary);
+}
+
+/* Modal Footer */
+.rating-modal-footer {
+    display: flex;
+    gap: var(--space-4);
+    padding: var(--space-8);
+    border-top: 1px solid var(--gray-200);
+    justify-content: flex-end;
+}
+
+.rating-modal-footer .btn {
+    padding: var(--space-4) var(--space-8);
+    font-size: 0.95rem;
+    font-weight: var(--font-bold);
+    border: none;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: var(--transition-base);
+}
+
+.rating-modal-footer .btn-secondary {
+    background-color: var(--gray-200);
+    color: var(--text-primary);
+}
+
+.rating-modal-footer .btn-secondary:hover {
+    background-color: var(--gray-300);
+}
+
+.rating-modal-footer .btn-orange {
+    background-color: var(--brand-orange);
+    color: var(--white);
+}
+
+.rating-modal-footer .btn-orange:hover:not(:disabled) {
+    background-color: var(--brand-orange-dark);
+    transform: translateY(-2px);
+}
+
+.rating-modal-footer .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Dark Mode Support */
+html[data-theme="dark"] .rating-modal-overlay {
+    background-color: var(--modal-overlay-dark);
+}
+
+html[data-theme="dark"] .rating-modal {
+    background-color: #2a2a2a;
+}
+
+html[data-theme="dark"] .rating-modal-header {
+    background-color: #2a2a2a;
+    border-bottom-color: #3a3a3a;
+}
+
+html[data-theme="dark"] .rating-modal-title {
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .rating-modal-close {
+    color: #b0b0b0;
+}
+
+html[data-theme="dark"] .rating-modal-close:hover {
+    color: var(--brand-orange);
+}
+
+html[data-theme="dark"] .rating-modal-body {
+    background-color: #2a2a2a;
+}
+
+html[data-theme="dark"] .rating-modal-instruction {
+    color: #b0b0b0;
+}
+
+html[data-theme="dark"] .rating-stars i {
+    color: #4a4a4a;
+}
+
+html[data-theme="dark"] .rating-stars i:hover,
+html[data-theme="dark"] .rating-stars i.hover {
+    color: var(--beaba-yellow);
+}
+
+html[data-theme="dark"] .rating-stars i.active {
+    color: var(--beaba-yellow);
+    text-shadow: 0 0 10px rgba(251, 191, 36, 0.4);
+}
+
+html[data-theme="dark"] .rating-comment {
+    background-color: #333333;
+    border-color: #3a3a3a;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .rating-comment:focus {
+    outline: none;
+    border-color: var(--brand-orange);
+    box-shadow: 0 0 0 3px rgba(242, 101, 34, 0.2);
+}
+
+html[data-theme="dark"] .rating-comment::placeholder {
+    color: #b0b0b0;
+}
+
+html[data-theme="dark"] .rating-modal-footer {
+    background-color: #2a2a2a;
+    border-top-color: #3a3a3a;
+}
+
+html[data-theme="dark"] .rating-modal-footer .btn-secondary {
+    background-color: #3a3a3a;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .rating-modal-footer .btn-secondary:hover {
+    background-color: #4a4a4a;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 639px) {
+    .rating-modal,
+    .lesson-test-modal {
+        width: 95%;
+        border-radius: var(--radius-xl);
+    }
+
+    .rating-modal-header,
+    .lesson-test-modal-header {
+        padding: var(--space-6);
+    }
+
+    .rating-modal-body,
+    .lesson-test-modal-body {
+        padding: var(--space-6);
+    }
+
+    .rating-modal-footer,
+    .lesson-test-modal-footer {
+        padding: var(--space-6);
+        flex-direction: column;
+    }
+
+    .rating-modal-footer .btn,
+    .lesson-test-modal-footer .btn {
+        width: 100%;
+    }
+
+    .rating-stars i {
+        font-size: 2.5rem;
+    }
+
+    .rating-comment {
+        font-size: 1rem; /* Prevent zoom on iOS */
+    }
+
+    .rating-modal-footer .btn {
+        width: 100%;
+        padding: var(--space-3) var(--space-6);
+        font-size: 0.9rem;
+    }
+}

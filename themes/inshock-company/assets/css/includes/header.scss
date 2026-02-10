@@ -1,0 +1,130 @@
+/* Header alinhado ao menu */
+.page-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: calc(100% - 250px);
+    transition: left var(--duration) ease-in, width var(--duration) ease-in;
+    height: 100px;
+    z-index: 900;
+    background-color: var(--color-gray);
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--color-dark);
+}
+
+/* Ajuste conforme estado do menu */
+.sidebar ~ .page-header {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+}
+
+.sidebar.closed ~ .page-header {
+    left: 60px;
+    width: calc(100% - 60px);
+}
+
+/* Wrapper interno */
+.header-wrapper {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    gap: 40px;
+    background-color: var(--color-gray);
+}
+
+/* Busca */
+.header-search {
+    flex: 1;
+}
+.search-box {
+    display: flex;
+    align-items: center;
+    background-color: var(--color-medium);
+    padding: 0 1em;
+    max-width: 30% !important;
+}
+.search-box input {
+    border: none !important;
+    background: transparent;
+    color: var(--color-black);
+    flex: 1;
+    font-size: 14px;
+    outline: none;
+}
+.search-box .material-icons {
+    font-size: 20px;
+    color: var(--color-dark);
+}
+
+/* Contato WhatsApp */
+.header-contact {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+}
+.contact-text {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--color-light);
+}
+
+
+.contact-icon {
+    width: 32px;
+    height: 32px;
+}
+
+/* Perfil */
+.header-user {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+}
+.user-info {
+    text-align: right;
+}
+.user-name {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--color-light);
+}
+.user-label {
+    font-size: 12px;
+    color: var(--color-light);
+}
+.user-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+}
+
+/* Responsivo */
+@media (max-width: 991px) {
+    .page-header {
+        top: 1.5em !important;
+    }
+    .header-wrapper {
+        position: fixed;
+        align-items: start;
+        gap: 12px;
+        padding: 10px 20px;
+        left: 60px;
+        width: calc(100% - 60px);
+        flex-wrap: wrap;
+        flex-direction: row-reverse;
+    }
+    .header-contact {
+        order: 1;
+    }
+    .header-user {
+        order: 2;
+    }
+    .search-box {
+        width: 100%;
+        max-width: 100% !important;
+        order: 3; /* <-- A busca vai para o final */
+    }
+}

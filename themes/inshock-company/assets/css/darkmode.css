@@ -1,0 +1,605 @@
+/* ============================================
+   COMPANY PANEL - DARK MODE
+   Tema escuro para o painel da escola
+   ============================================ */
+
+html[data-theme="dark"] {
+    --color-dark: #1a1a1a;
+    --color-medium: #2a2a2a;
+    --color-light: #e0e0e0;
+    --color-white: #ffffff;
+    --color-light-hover: #ffffff;
+    --color-gray: #3a3a3a;
+}
+
+/* ============================================
+   MENU SPACING & ALIGNMENT
+   ============================================ */
+
+/* Empilha os itens do menu (flex-start ao invés de space-between) */
+.sidebar {
+    justify-content: flex-start !important;
+}
+
+/* Remove indentação padrão do UL */
+.sidebar .menu-list {
+    padding-left: 0 !important;
+    margin: 0 !important;
+    margin-top: 3em !important;
+}
+
+.sidebar .menu-footer {
+    padding-left: 0 !important;
+    margin: 0 !important;
+    margin-top: auto !important;
+}
+
+/* Aumenta margem dos itens */
+.sidebar li {
+    padding: 12px 0;
+    padding-left: 18px;
+    margin: 0;
+}
+
+.sidebar li .material-icons {
+    margin-right: 12px;
+}
+
+/* Remove o espaço do lado direito dos links */
+.menu-list a,
+.menu-footer a {
+    width: 100%;
+}
+
+/* Dark mode */
+html[data-theme="dark"] .sidebar .menu-list,
+html[data-theme="dark"] .sidebar .menu-footer {
+    padding-left: 0 !important;
+    margin: 0 !important;
+    margin-top: auto !important;
+}
+
+html[data-theme="dark"] .sidebar .menu-list {
+    margin-top: 3em !important;
+}
+
+/* ============================================
+   MENU ITEM ACTIVE STATE
+   ============================================ */
+
+/* Link ativo */
+.menu-list a.active,
+.menu-footer a.active {
+    background-color: #0066cc;
+}
+
+.menu-list a.active li,
+.menu-footer a.active li {
+    background-color: #0066cc;
+    color: #ffffff;
+    border-left: 3px solid #0052a3;
+    padding-left: 15px;
+}
+
+/* Dark mode */
+html[data-theme="dark"] .menu-list a.active,
+html[data-theme="dark"] .menu-footer a.active {
+    background-color: #0066cc;
+}
+
+html[data-theme="dark"] .menu-list a.active li,
+html[data-theme="dark"] .menu-footer a.active li {
+    background-color: #0066cc;
+    color: #ffffff;
+    border-left: 3px solid #0052a3;
+    padding-left: 15px;
+}
+
+/* ============================================
+   FORM STYLING
+   ============================================ */
+
+html[data-theme="dark"] .form-group,
+html[data-theme="dark"] .form-label {
+    color: #e0e0e0;
+}
+
+html[data-theme="dark"] .form-control,
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea {
+    background-color: #3a3a3a;
+    border: 1px solid #4a4a4a;
+    color: #e0e0e0;
+}
+
+html[data-theme="dark"] .form-control:focus,
+html[data-theme="dark"] input:focus,
+html[data-theme="dark"] textarea:focus {
+    background-color: #3a3a3a;
+    border-color: #0066cc;
+    color: #ffffff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 102, 204, 0.25);
+}
+
+html[data-theme="dark"] .form-actions {
+    margin-top: 1.5rem;
+}
+
+html[data-theme="dark"] .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: 10px;
+}
+
+/* ============================================
+   HEADER USER PROFILE LINK
+   ============================================ */
+
+.user-info.user-profile-link {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.user-info.user-profile-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    text-decoration: none;
+}
+
+html[data-theme="dark"] .user-info.user-profile-link:hover {
+    background-color: rgba(0, 102, 204, 0.2);
+}
+
+.user-info.user-profile-link .user-name {
+    color: inherit;
+}
+
+.user-info.user-profile-link .text-small {
+    color: inherit;
+}
+
+.user-info.user-profile-link strong {
+    color: inherit;
+}
+
+/* ============================================
+   HEADER DARK MODE
+   ============================================ */
+html[data-theme="dark"] .page-header {
+    background-color: #1f1f1f;
+    border-bottom: 1px solid #3a3a3a;
+}
+
+html[data-theme="dark"] .header-wrapper {
+    background-color: #1f1f1f;
+}
+
+html[data-theme="dark"] .user-name {
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .text-small.light {
+    color: #b0b0b0;
+}
+
+/* ============================================
+   SIDEBAR DARK MODE
+   ============================================ */
+html[data-theme="dark"] .sidebar,
+html[data-theme="dark"] nav,
+html[data-theme="dark"] .main-sidebar {
+    background-color: #1a1a1a;
+    border-right: 1px solid #3a3a3a;
+}
+
+html[data-theme="dark"] .sidebar a,
+html[data-theme="dark"] nav a,
+html[data-theme="dark"] .main-sidebar a {
+    text-decoration: none;
+}
+
+html[data-theme="dark"] .nav-link,
+html[data-theme="dark"] a.nav-link {
+    color: #b0b0b0;
+    text-decoration: none;
+}
+
+html[data-theme="dark"] .nav-link:hover,
+html[data-theme="dark"] a.nav-link:hover,
+html[data-theme="dark"] .nav-link.active,
+html[data-theme="dark"] a.nav-link.active {
+    color: #ffffff;
+    background-color: #3a3a3a;
+    text-decoration: none;
+}
+
+html[data-theme="dark"] .sidebar-dark-primary .nav-link.active {
+    background-color: #2a5f7f;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .sidebar-brand {
+    background-color: #0d0d0d;
+    border-bottom: 1px solid #3a3a3a;
+}
+
+html[data-theme="dark"] .sidebar-brand a {
+    color: #ffffff;
+}
+
+/* ============================================
+   MAIN CONTENT DARK MODE
+   ============================================ */
+html[data-theme="dark"] .main {
+    background-color: #1a1a1a;
+}
+
+html[data-theme="dark"] body {
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+}
+
+/* ============================================
+   CARDS & BOXES DARK MODE
+   ============================================ */
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .box {
+    background-color: #2a2a2a;
+    border: 1px solid #3a3a3a;
+    color: #e0e0e0;
+}
+
+html[data-theme="dark"] .card-header,
+html[data-theme="dark"] .box-header {
+    background-color: #3a3a3a;
+    border-bottom: 1px solid #4a4a4a;
+}
+
+html[data-theme="dark"] .card-header h3,
+html[data-theme="dark"] .box-header h3,
+html[data-theme="dark"] .card-title,
+html[data-theme="dark"] .box-title {
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .card-body,
+html[data-theme="dark"] .box-body {
+    background-color: #2a2a2a;
+    color: #e0e0e0;
+}
+
+/* ============================================
+   TABLES DARK MODE
+   ============================================ */
+html[data-theme="dark"] table,
+html[data-theme="dark"] .table {
+    background-color: #2a2a2a;
+    color: #e0e0e0;
+}
+
+html[data-theme="dark"] .table thead th {
+    background-color: #3a3a3a;
+    color: #ffffff;
+    border-bottom: 2px solid #4a4a4a;
+}
+
+html[data-theme="dark"] .table tbody td {
+    border-bottom: 1px solid #3a3a3a;
+    color: #e0e0e0;
+}
+
+html[data-theme="dark"] .table tbody tr:hover {
+    background-color: #353535;
+}
+
+html[data-theme="dark"] .table-striped tbody tr:nth-of-type(odd) {
+    background-color: #252525;
+}
+
+html[data-theme="dark"] .table-striped tbody tr:nth-of-type(even) {
+    background-color: #2a2a2a;
+}
+
+/* ============================================
+   BUTTONS DARK MODE
+   ============================================ */
+html[data-theme="dark"] .btn-primary {
+    background-color: #0066cc;
+    border-color: #0052a3;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .btn-primary:hover {
+    background-color: #0052a3;
+    border-color: #003d7a;
+}
+
+html[data-theme="dark"] .btn-secondary {
+    background-color: #6c757d;
+    border-color: #5a6268;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .btn-secondary:hover {
+    background-color: #5a6268;
+    border-color: #4e555b;
+}
+
+html[data-theme="dark"] .btn-danger {
+    background-color: #dc3545;
+    border-color: #bb2d3b;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .btn-danger:hover {
+    background-color: #bb2d3b;
+    border-color: #98252f;
+}
+
+html[data-theme="dark"] .btn-success {
+    background-color: #28a745;
+    border-color: #1e7e34;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .btn-success:hover {
+    background-color: #1e7e34;
+    border-color: #153d26;
+}
+
+/* ============================================
+   FORMS DARK MODE
+   ============================================ */
+html[data-theme="dark"] .form-control,
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+    background-color: #3a3a3a;
+    border: 1px solid #4a4a4a;
+    color: #e0e0e0;
+}
+
+html[data-theme="dark"] .form-control:focus,
+html[data-theme="dark"] input:focus,
+html[data-theme="dark"] textarea:focus,
+html[data-theme="dark"] select:focus {
+    background-color: #3a3a3a;
+    border-color: #0066cc;
+    color: #ffffff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 102, 204, 0.25);
+}
+
+html[data-theme="dark"] .form-control::placeholder {
+    color: #808080;
+}
+
+html[data-theme="dark"] label {
+    color: #e0e0e0;
+}
+
+/* ============================================
+   MODALS DARK MODE
+   ============================================ */
+html[data-theme="dark"] .modal-content {
+    background-color: #2a2a2a;
+    border: 1px solid #3a3a3a;
+}
+
+html[data-theme="dark"] .modal-header {
+    background-color: #3a3a3a;
+    border-bottom: 1px solid #4a4a4a;
+}
+
+html[data-theme="dark"] .modal-title {
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .modal-body {
+    color: #e0e0e0;
+}
+
+html[data-theme="dark"] .modal-footer {
+    background-color: #3a3a3a;
+    border-top: 1px solid #4a4a4a;
+}
+
+html[data-theme="dark"] .close {
+    color: #e0e0e0;
+}
+
+html[data-theme="dark"] .btn-close {
+    filter: invert(1);
+}
+
+/* ============================================
+   ALERTS DARK MODE
+   ============================================ */
+html[data-theme="dark"] .alert {
+    border: 1px solid #4a4a4a;
+}
+
+html[data-theme="dark"] .alert-info {
+    background-color: #1e3a4c;
+    border-color: #0066cc;
+    color: #a3d5ff;
+}
+
+html[data-theme="dark"] .alert-success {
+    background-color: #1e4d2b;
+    border-color: #28a745;
+    color: #7cda6e;
+}
+
+html[data-theme="dark"] .alert-warning {
+    background-color: #4d3d1a;
+    border-color: #ffc107;
+    color: #ffe680;
+}
+
+html[data-theme="dark"] .alert-danger {
+    background-color: #4d1a1a;
+    border-color: #dc3545;
+    color: #ff7a7a;
+}
+
+/* ============================================
+   BADGES DARK MODE
+   ============================================ */
+html[data-theme="dark"] .badge-primary {
+    background-color: #0066cc;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .badge-secondary {
+    background-color: #6c757d;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .badge-success {
+    background-color: #28a745;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .badge-danger {
+    background-color: #dc3545;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .badge-warning {
+    background-color: #ffc107;
+    color: #000000;
+}
+
+html[data-theme="dark"] .badge-info {
+    background-color: #17a2b8;
+    color: #ffffff;
+}
+
+/* ============================================
+   PAGINATION DARK MODE
+   ============================================ */
+html[data-theme="dark"] .pagination {
+    background-color: transparent;
+}
+
+html[data-theme="dark"] .page-link {
+    background-color: #3a3a3a;
+    border: 1px solid #4a4a4a;
+    color: #e0e0e0;
+}
+
+html[data-theme="dark"] .page-link:hover {
+    background-color: #4a4a4a;
+    border-color: #5a5a5a;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .page-link.active {
+    background-color: #0066cc;
+    border-color: #0066cc;
+}
+
+html[data-theme="dark"] .page-link.disabled {
+    background-color: #2a2a2a;
+    border-color: #3a3a3a;
+    color: #808080;
+}
+
+/* ============================================
+   DROPDOWNS DARK MODE
+   ============================================ */
+html[data-theme="dark"] .dropdown-menu {
+    background-color: #3a3a3a;
+    border: 1px solid #4a4a4a;
+}
+
+html[data-theme="dark"] .dropdown-item {
+    color: #e0e0e0;
+}
+
+html[data-theme="dark"] .dropdown-item:hover,
+html[data-theme="dark"] .dropdown-item:focus {
+    background-color: #4a4a4a;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .dropdown-divider {
+    border-color: #4a4a4a;
+}
+
+/* ============================================
+   SCROLLBAR DARK MODE
+   ============================================ */
+html[data-theme="dark"] ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+html[data-theme="dark"] ::-webkit-scrollbar-track {
+    background-color: #2a2a2a;
+}
+
+html[data-theme="dark"] ::-webkit-scrollbar-thumb {
+    background-color: #5a5a5a;
+    border-radius: 4px;
+}
+
+html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+    background-color: #7a7a7a;
+}
+
+/* ============================================
+   TEXT UTILITIES DARK MODE
+   ============================================ */
+html[data-theme="dark"] .text-muted {
+    color: #808080 !important;
+}
+
+html[data-theme="dark"] .text-light {
+    color: #e0e0e0 !important;
+}
+
+html[data-theme="dark"] .text-white {
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] .bg-light {
+    background-color: #3a3a3a !important;
+}
+
+html[data-theme="dark"] .bg-white {
+    background-color: #2a2a2a !important;
+}
+
+html[data-theme="dark"] hr {
+    border-color: #3a3a3a;
+}
+
+/* ============================================
+   BORDERS DARK MODE
+   ============================================ */
+html[data-theme="dark"] .border {
+    border-color: #3a3a3a !important;
+}
+
+html[data-theme="dark"] .border-top {
+    border-top-color: #3a3a3a !important;
+}
+
+html[data-theme="dark"] .border-right {
+    border-right-color: #3a3a3a !important;
+}
+
+html[data-theme="dark"] .border-bottom {
+    border-bottom-color: #3a3a3a !important;
+}
+
+html[data-theme="dark"] .border-left {
+    border-left-color: #3a3a3a !important;
+}

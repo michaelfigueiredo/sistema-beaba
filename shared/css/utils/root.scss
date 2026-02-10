@@ -1,0 +1,73 @@
+/*VARIABLES*/
+
+:root {
+    --size-tiny: 4px;
+    --size-small7: 7px;
+    --size-small: 8px;
+    --size-small9: 9px;
+    --size-small11: 11px;
+    --size-small12: 12px;
+    --size-medium: 14px;
+    --size-normal: 16px;
+    --size-large: 20px;
+
+    --color-primary: #E95F1F;
+    --color-secondary: #168A72;
+    --color-light: #E7E7E7;
+    --color-gray: #2F2F2F;
+    --color-dark: #282828;
+    --color-medium: #9C9C9C;
+    --color-white: #FFFFFF;
+    --color-black: #000000;
+    --color-danger: #BF0909;
+    --color-clear: #f7f7f7;
+    --color-success: #0D9E00;
+    --color-warning: #e9d200;
+    --color-google: #1266f1;
+    
+    --shadow: rgba(0, 0, 0, .5);
+
+    --color-primar-hover: #292d5c;
+    --color-secondary-hover: #be4612;
+    --color-light-hover: #E7E7E7;
+    --color-gray-hover: #2F2F2F;
+    --color-dark-hover: #282828;
+    --color-medium-hover: #9C9C9C;
+    --color-white-hover: #e6e6e6;
+    --color-black-hover: #000000;
+    --color-danger-hover: #740202;
+    --color-success-hover: #006d18;
+    --color-gray-hover: #5e5e5e;
+    --color-dark-hover: #252525;
+    --color-google-hover: #124da0;
+
+    --duration: 0.3s;
+
+    --weight-light: 300;
+    --weight-normal: 400;
+    --weight-bold: 700;
+    --weight-black: 900;
+
+    --radius-normal: 4px;
+    --radius-medium: 8px;
+    --radius-large: 16px;
+    --radius-round: 50%;
+
+    --index-back: -1;
+    --index-fold: 2;
+    --index-front: 3;
+    --index-component: 4;
+    --index-panel: 5;
+    --index-menu: 6;
+    --index-modal: 7;
+    --index-message: 8;
+    --index-top: 9;
+
+    --font-primary: "Lato", sans-serif;
+
+    --breakpoints-small: 576px;
+    --breakpoints-middle: 768px;
+    --breakpoints-large: 992px;
+    --breakpoints-extra-large: 1200px;
+
+}

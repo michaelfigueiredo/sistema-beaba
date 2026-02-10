@@ -1,0 +1,61 @@
+.container {
+    max-width: 800px !important;
+}
+
+.badge-primary {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.badge-secondary {
+    background-color: var(--color-secondary);
+    color: var(--color-white);
+}
+
+
+.bg-primary {
+    background-color: var(--color-primary) !important;
+    transition: .3s background-color;
+
+    &:hover {
+        background-color: var(--hover-color-primary) !important;
+    }
+}
+
+.bg-secondary {
+    background-color: var(--color-secondary) !important;
+    transition: .3s background-color;
+
+    &:hover {
+        background-color: var(--hover-color-secondary) !important;
+    }
+}
+
+.bg-success {
+    background-color: var(--color-success) !important;
+    transition: .3s background-color;
+
+    &:hover {
+        background-color: var(--hover-color-success) !important;
+    }
+}
+
+.bg-danger {
+    background-color: var(--color-danger) !important;
+    transition: .3s background-color;
+
+    &:hover {
+        background-color: var(--hover-color-danger) !important;
+    }
+}
+
+.danger,
+.warning,
+.error,
+.success {
+    width: auto !important;
+    padding: 0 !important;
+    font-weight: 700;
+    height: auto !important;
+}
+
